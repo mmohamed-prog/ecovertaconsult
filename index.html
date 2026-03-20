@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audit énergétique & Décret Tertiaire Île-de-France | EcoVerta Consult</title>
+  <meta name="description" content="Cabinet spécialisé en audit énergétique tertiaire, conformité Décret Tertiaire, BACS et dépôt OPERAT. EcoVerta Consult intervient en Île-de-France. Premier échange gratuit."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://www.ecovertaconsult.com/"/>
+  <meta property="og:title" content="Audit énergétique & Décret Tertiaire Île-de-France | EcoVerta Consult"/>
+  <meta property="og:description" content="Cabinet spécialisé en performance énergétique des bâtiments tertiaires en Île-de-France. Décret Tertiaire, BACS, OPERAT, CEE."/>
+  <meta property="og:type" content="website"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"EcoVerta Consult","description":"Cabinet spécialisé en audit énergétique tertiaire, Décret Tertiaire, BACS et OPERAT en Île-de-France.","url":"https://www.ecovertaconsult.com","telephone":"+33651313771","email":"contact@ecovertaconsult.fr","address":{"@type":"PostalAddress","streetAddress":"1 Centre Commercial de la Tour","addressLocality":"La Courneuve","postalCode":"93120","addressRegion":"Île-de-France","addressCountry":"FR"},"areaServed":{"@type":"State","name":"Île-de-France"}}
+  </script>
+  <style>
+    /* PAGE-SPECIFIC */
+    .hero-split { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; }
+    .hero-totem-wrap { display: flex; align-items: center; justify-content: center; }
+    .hero-totem-wrap svg { width: 320px; height: 320px; filter: drop-shadow(0 24px 48px rgba(24,180,91,.28)); }
+
+    /* Simulateur économies */
+    .sim-wrap {
+      background: var(--dark-card); border-radius: var(--radius-xl);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .sim-head {
+      background: linear-gradient(135deg,var(--dark-3),var(--dark-2));
+      padding: 22px 28px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sim-head-icon { font-size: 28px; }
+    .sim-head h3 { font-size: 17px; font-weight: 900; color: var(--txt-1); margin-bottom: 2px; }
+    .sim-head p  { font-size: 12px; color: var(--txt-3); }
+    .sim-body { padding: 28px; }
+    .sim-field { margin-bottom: 16px; }
+    .sim-label { font-size: 12px; font-weight: 700; color: var(--txt-3); margin-bottom: 6px; display: block; font-family: var(--font-title); text-transform: uppercase; letter-spacing: .06em; }
+    .sim-input, .sim-select {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border-2); background: rgba(255,255,255,.06);
+      color: var(--txt-1); font-size: 14px; outline: none; font-family: var(--font-body);
+      transition: border-color .15s;
+    }
+    .sim-input:focus, .sim-select:focus { border-color: var(--green); }
+    .sim-select option { background: var(--dark-2); }
+    .sim-result {
+      background: rgba(24,180,91,.1); border: 1px solid rgba(24,180,91,.25);
+      border-radius: var(--radius-md); padding: 18px; margin-top: 16px; display: none;
+    }
+    .sim-result.visible { display: block; }
+    .sim-result-val { font-family: var(--font-title); font-size: 36px; font-weight: 900; color: var(--green-light); letter-spacing: -.04em; }
+    .sim-result-unit { font-size: 14px; color: var(--txt-3); margin-top: 4px; }
+    .sim-result-sub { font-size: 12px; color: var(--txt-4); margin-top: 8px; }
+
+    /* Parcours décarbonisation */
+    .decarb-steps { display: flex; flex-direction: column; gap: 0; }
+    .decarb-step {
+      display: flex; align-items: flex-start; gap: 20px; padding: 22px 0;
+      border-bottom: 1px solid var(--border); position: relative;
+    }
+    .decarb-step:last-child { border: none; }
+    .decarb-step-left { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .decarb-step-num {
+      width: 40px; height: 40px; border-radius: 50%; flex: 0 0 40px;
+      background: linear-gradient(165deg,var(--green-light),var(--green));
+      display: grid; place-items: center;
+      font-family: var(--font-title); font-size: 15px; font-weight: 900; color: #fff;
+    }
+    .decarb-step-line { width: 2px; flex: 1; min-height: 20px; background: var(--border); margin: 6px 0; }
+    .decarb-step:last-child .decarb-step-line { display: none; }
+    .decarb-step-body h4 { font-size: 15px; font-weight: 800; color: var(--txt-1); margin-bottom: 6px; }
+    .decarb-step-body p { font-size: 13px; color: var(--txt-3); line-height: 1.65; }
+    .decarb-step-tag { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-top: 8px; }
+
+    /* Clients */
+    .clients-band {
+      background: rgba(255,255,255,.03); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); padding: 36px 0;
+    }
+    .clients-label { font-size: 11px; font-weight: 700; color: var(--txt-4); text-transform: uppercase; letter-spacing: .1em; text-align: center; margin-bottom: 24px; font-family: var(--font-title); }
+    .clients-logos { display: flex; gap: 32px; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .client-logo {
+      padding: 10px 18px; border-radius: 10px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--txt-4);
+      transition: .15s; white-space: nowrap;
+    }
+    .client-logo:hover { color: var(--txt-2); background: rgba(255,255,255,.08); }
+
+    @media(max-width:960px){ .hero-split{grid-template-columns:1fr;} .hero-totem-wrap{display:none;} }
+  </style>
+</head>
+<body class="page-body">
+
+<!-- TOTEM SPRITES -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="totem-smile" viewBox="0 0 80 80">
+      <path d="M22 42c-8 0-13-6-13-13 0-10 9-17 19-17 2-6 8-9 14-9 10 0 18 8 18 18 9 0 16 7 16 16s-7 16-16 16H28c-5 9-11 14-16 16 3-6 5-12 4-17h6Z" fill="#18b45b"/>
+      <ellipse cx="33" cy="33" rx="4" ry="6" fill="#fff" class="totem-eye"/>
+      <ellipse cx="49" cy="33" rx="4" ry="6" fill="#fff" class="totem-eye"/>
+      <ellipse cx="33" cy="34" rx="2.2" ry="3.2" fill="#0d3a1e"/>
+      <ellipse cx="49" cy="34" rx="2.2" ry="3.2" fill="#0d3a1e"/>
+      <circle cx="34.5" cy="32" r="1" fill="#fff" opacity=".7"/>
+      <circle cx="50.5" cy="32" r="1" fill="#fff" opacity=".7"/>
+      <path d="M32 46 Q41 52 50 46" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="totem-happy" viewBox="0 0 80 80">
+      <path d="M22 42c-8 0-13-6-13-13 0-10 9-17 19-17 2-6 8-9 14-9 10 0 18 8 18 18 9 0 16 7 16 16s-7 16-16 16H28c-5 9-11 14-16 16 3-6 5-12 4-17h6Z" fill="#42df74"/>
+      <text x="12" y="18" font-size="10" fill="#f0c040">✦</text>
+      <text x="58" y="15" font-size="8" fill="#f0c040">✦</text>
+      <path d="M29 31 Q33 27 37 31" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M45 31 Q49 27 53 31" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M30 44 Q41 54 52 44" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html" aria-label="EcoVerta Consult — accueil">
+      <svg class="totem" width="36" height="36" viewBox="0 0 80 80" aria-hidden="true">
+        <use href="#totem-smile"/>
+      </svg>
+      <span>Eco<span class="brand-eco">Verta</span> Consult</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="vos-problematiques.html">Vos Problématiques</a></li>
+      <li><a href="evaluez-vous.html">Évaluez-Vous</a></li>
+      <li><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></li>
+      <li><a href="ressources.html">Ressources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="evaluez-vous.html">Simulateur gratuit →</a>
+    <button class="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" role="dialog" aria-label="Menu mobile">
+  <a href="index.html">Accueil</a>
+  <a href="vos-problematiques.html">Vos Problématiques</a>
+  <a href="evaluez-vous.html">Évaluez-Vous</a>
+  <a href="qui-sommes-nous.html">Qui sommes-nous ?</a>
+  <a href="ressources.html">Ressources</a>
+  <a href="contact.html">Contact</a>
+  <a href="evaluez-vous.html" class="nav-cta">Simulateur gratuit →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="wrap hero-inner">
+    <div class="hero-split">
+      <div>
+        <div class="hero-eyebrow">🌿 Cabinet conseil énergie tertiaire — Île-de-France</div>
+        <h1 id="hero-h1">
+          Audit énergétique &amp;<br>
+          <em>conformité réglementaire</em><br>
+          tertiaire en IDF
+        </h1>
+        <p class="hero-lead">
+          EcoVerta Consult accompagne les gestionnaires de bâtiments tertiaires en
+          Île-de-France dans la mise en conformité Décret Tertiaire, BACS et OPERAT,
+          la réduction des consommations et la mobilisation des financements CEE.
+        </p>
+        <div class="hero-actions">
+          <a href="evaluez-vous.html" class="btn btn-green btn-lg">Évaluer ma conformité →</a>
+          <a href="vos-problematiques.html" class="btn btn-ghost btn-lg">Mes problématiques</a>
+        </div>
+        <p class="hero-note">📍 La Courneuve (93) · 06 51 31 37 71 · Premier échange gratuit</p>
+        <div class="hero-stats">
+          <div><div class="hero-stat-val" data-counter>18</div><div class="hero-stat-lbl">thématiques réglementaires</div></div>
+          <div><div class="hero-stat-val">−40%</div><div class="hero-stat-lbl">objectif DT 2030</div></div>
+          <div><div class="hero-stat-val">3 min</div><div class="hero-stat-lbl">EcoEvalue 360° gratuit</div></div>
+        </div>
+      </div>
+      <div class="hero-totem-wrap aos">
+        <svg viewBox="0 0 80 80" aria-label="Eco-Totem, mascotte EcoVerta Consult" role="img" style="width:280px;height:280px;filter:drop-shadow(0 24px 48px rgba(24,180,91,.32))">
+          <use href="#totem-smile"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-val"><span data-counter>43</span><span class="stat-unit">%</span></div>
+        <div class="stat-lbl">de la consommation d'énergie finale en France</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">−40%</div>
+        <div class="stat-lbl">objectif Décret Tertiaire 2030</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val"><span data-counter>2030</span></div>
+        <div class="stat-lbl">première échéance réglementaire</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val"><span data-counter>6</span><span class="stat-unit">ème</span></div>
+        <div class="stat-lbl">période CEE en cours (2026–2030)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIMULATEUR ÉCONOMIES D'ÉNERGIE -->
+<section class="section">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start">
+      <div>
+        <div class="sh">
+          <div class="sh-eyebrow">💡 Simulateur gratuit</div>
+          <h2>Estimez vos <em>économies d'énergie</em></h2>
+          <p>Saisissez vos données de base pour obtenir une première estimation de vos économies potentielles et du financement CEE mobilisable.</p>
+        </div>
+        <div class="local-band aos">
+          <span style="font-size:26px">📍</span>
+          <p><strong>EcoVerta Consult</strong> intervient en <strong>Île-de-France et Seine-Saint-Denis</strong> — audit énergétique tertiaire, Décret Tertiaire, BACS et plans CEE.</p>
+        </div>
+      </div>
+      <div class="sim-wrap aos">
+        <div class="sim-head">
+          <div class="sim-head-icon">
+            <svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true"><use href="#totem-smile"/></svg>
+          </div>
+          <div>
+            <h3>Simulateur d'économies</h3>
+            <p>Estimation indicative · résultats en quelques secondes</p>
+          </div>
+        </div>
+        <div class="sim-body">
+          <div class="sim-field">
+            <label class="sim-label" for="sim-surf">Surface tertiaire (m²)</label>
+            <input class="sim-input" type="number" id="sim-surf" placeholder="ex : 2000" min="100" max="100000"/>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label" for="sim-conso">Consommation actuelle (kWh/m²/an)</label>
+            <input class="sim-input" type="number" id="sim-conso" placeholder="ex : 180" min="50" max="1000"/>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label" for="sim-type">Type d'intervention prioritaire</label>
+            <select class="sim-select" id="sim-type">
+              <option value="">— Sélectionner —</option>
+              <option value="gtb">GTB / BACS (pilotage CVC)</option>
+              <option value="led">Éclairage LED</option>
+              <option value="isol">Isolation toiture</option>
+              <option value="pac">Pompe à chaleur</option>
+              <option value="tout">Plan complet multi-postes</option>
+            </select>
+          </div>
+          <button class="btn btn-green" style="width:100%" id="sim-btn">Calculer mes économies →</button>
+          <div class="sim-result" id="sim-result">
+            <div class="sim-result-val" id="sim-val">—</div>
+            <div class="sim-result-unit">kWh/an économisés · estimation indicative</div>
+            <div class="sim-result-sub" id="sim-sub">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOS OUTILS (Planificateur + BACS) -->
+<section class="section" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sh center aos">
+      <div class="sh-eyebrow">Outils experts</div>
+      <h2>Simulateurs <em>Planificateur & BACS</em></h2>
+      <p>Des outils de calcul experts pour planifier votre trajectoire réglementaire, estimer votre investissement GTB et calculer vos CEE mobilisables.</p>
+    </div>
+    <div class="grid-3">
+      <div class="tool-card aos delay-1">
+        <div class="tool-card-head">
+          <div class="tool-badge">🌿 NOUVEAU</div>
+          <div class="tool-card-title">EcoEvalue 360°</div>
+          <div class="tool-card-sub">Pré-diagnostic 18 thématiques</div>
+        </div>
+        <div class="tool-card-body">
+          <p>Score de conformité personnalisé, calendrier des échéances, 3 priorités d'action et plan de financement CEE + aides Île-de-France.</p>
+          <ul>
+            <li>18 réglementations analysées en 3 min</li>
+            <li>CEE 6ème période avec zones climatiques</li>
+            <li>Aides régionales IDF spécifiques</li>
+            <li>Calendrier personnalisé des échéances</li>
+          </ul>
+        </div>
+        <div class="tool-card-foot">
+          <a href="evaluez-vous.html" class="btn btn-green btn-sm" style="width:100%;justify-content:center">Démarrer →</a>
+        </div>
+      </div>
+      <div class="tool-card aos delay-2">
+        <div class="tool-card-head">
+          <div class="tool-badge">📊 Planificateur</div>
+          <div class="tool-card-title">Planificateur Décret Tertiaire</div>
+          <div class="tool-card-sub">Trajectoire 2030 – 2050</div>
+        </div>
+        <div class="tool-card-body">
+          <p>Calculez votre trajectoire de réduction énergétique selon la voie relative ou absolue (Cabs) et estimez le CAPEX et le ROI.</p>
+          <ul>
+            <li>Objectifs −40% / −50% / −60%</li>
+            <li>Voie relative et Cabs par usage</li>
+            <li>Zones climatiques H1/H2/H3</li>
+            <li>Plan de financement indicatif</li>
+          </ul>
+        </div>
+        <div class="tool-card-foot">
+          <a href="planificateur.html" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">Planifier →</a>
+        </div>
+      </div>
+      <div class="tool-card aos delay-3">
+        <div class="tool-card-head">
+          <div class="tool-badge">⚡ BACS / GTB</div>
+          <div class="tool-card-title">Starter BACS</div>
+          <div class="tool-card-sub">Conformité GTB + CEE estimatif</div>
+        </div>
+        <div class="tool-card-body">
+          <p>Vérifiez si votre bâtiment est assujetti au Décret BACS, estimez l'investissement GTB et calculez vos CEE éligibles.</p>
+          <ul>
+            <li>Diagnostic d'assujettissement BACS</li>
+            <li>Estimation investissement GTB</li>
+            <li>CEE BAT-TH-116 estimatif</li>
+            <li>ROI et priorités d'action</li>
+          </ul>
+        </div>
+        <div class="tool-card-foot">
+          <a href="starter-bacs.html" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">Vérifier →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS DE DÉCARBONISATION -->
+<section class="section">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start">
+      <div>
+        <div class="sh aos">
+          <div class="sh-eyebrow">Notre méthode</div>
+          <h2>Votre parcours de <em>décarbonisation</em></h2>
+          <p>Un accompagnement structuré du diagnostic à l'exécution, orienté ROI et financement optimal en Île-de-France.</p>
+        </div>
+        <a href="vos-problematiques.html" class="btn btn-green aos">Identifier mes enjeux →</a>
+      </div>
+      <div class="decarb-steps aos">
+        <div class="decarb-step">
+          <div class="decarb-step-left"><div class="decarb-step-num">1</div><div class="decarb-step-line"></div></div>
+          <div class="decarb-step-body"><h4>Diagnostic & qualification</h4><p>Audit du patrimoine, des obligations réglementaires (Décret Tertiaire, BACS, DDADUE) et des consommations disponibles.</p><span class="decarb-step-tag pill pill-green">EcoEvalue 360°</span></div>
+        </div>
+        <div class="decarb-step">
+          <div class="decarb-step-left"><div class="decarb-step-num">2</div><div class="decarb-step-line"></div></div>
+          <div class="decarb-step-body"><h4>Priorisation des actions</h4><p>Hiérarchisation selon l'impact énergétique, le risque réglementaire, les aides mobilisables et le retour sur investissement.</p><span class="decarb-step-tag pill pill-orange">Plan d'actions chiffré</span></div>
+        </div>
+        <div class="decarb-step">
+          <div class="decarb-step-left"><div class="decarb-step-num">3</div><div class="decarb-step-line"></div></div>
+          <div class="decarb-step-body"><h4>Montage financier</h4><p>CEE 6ème période, aides régionales Île-de-France (Réno'Tertiaire, Clima'Protect), Fonds Vert — maximiser le co-financement.</p><span class="decarb-step-tag pill pill-gold">CEE + Aides IDF</span></div>
+        </div>
+        <div class="decarb-step">
+          <div class="decarb-step-left"><div class="decarb-step-num">4</div><div class="decarb-step-line"></div></div>
+          <div class="decarb-step-body"><h4>Exécution & suivi OPERAT</h4><p>Audit technique, GTB/BACS, photovoltaïque, déclaration OPERAT et pilotage des performances dans la durée.</p><span class="decarb-step-tag pill pill-green">Accompagnement continu</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ILS NOUS ONT FAIT CONFIANCE -->
+<div class="clients-band">
+  <div class="wrap">
+    <div class="clients-label">Ils nous ont fait confiance</div>
+    <div class="clients-logos">
+      <div class="client-logo">🏨 Hôtellerie</div>
+      <div class="client-logo">🏛️ Collectivités</div>
+      <div class="client-logo">🛍️ Retail</div>
+      <div class="client-logo">🏥 Santé / EHPAD</div>
+      <div class="client-logo">🏢 Bailleurs</div>
+      <div class="client-logo">🏗️ Tertiaire Privé</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start">
+      <div class="aos">
+        <div class="sh-eyebrow" style="margin-bottom:14px">FAQ</div>
+        <h2 style="font-size:clamp(26px,3vw,40px);font-weight:900;margin-bottom:14px">Questions fréquentes</h2>
+        <p style="font-size:14px;color:var(--txt-3);line-height:1.7;margin-bottom:24px">Vous avez d'autres questions sur le Décret Tertiaire, le BACS ou votre conformité ?</p>
+        <a href="contact.html" class="btn btn-outline-green">Nous contacter</a>
+      </div>
+      <div class="faq-list aos">
+        <div class="faq-item open">
+          <button class="faq-trigger"><span class="faq-q">Suis-je concerné par le Décret Tertiaire ?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Si votre bâtiment tertiaire dépasse 1 000 m², vous êtes vraisemblablement assujetti. Le Décret Tertiaire impose −40% en 2030, −50% en 2040, −60% en 2050. Notre simulateur EcoEvalue 360° vous donne une première lecture en 3 minutes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger"><span class="faq-q">Qu'est-ce que le Décret BACS et suis-je concerné ?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Le Décret BACS impose l'installation d'un système de GTB (Gestion Technique du Bâtiment) pour les bâtiments tertiaires dont la puissance CVC dépasse 290 kW (échéance 2025, dépassée) ou 70 kW (échéance 2030). Notre Starter BACS vous qualifie en quelques clics.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger"><span class="faq-q">Quelles aides financières puis-je mobiliser ?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">CEE 6ème période (GTB, LED, isolation, PAC), aides régionales Île-de-France (Réno'Tertiaire, Clima'Protect), Fonds Vert pour les collectivités. Notre moteur EcoEvalue 360° calcule une fourchette indicative selon votre profil.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger"><span class="faq-q">Comment déclarer sur OPERAT ?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">La déclaration OPERAT doit être effectuée avant le 30 septembre de chaque année. Elle porte sur les consommations énergétiques de l'année précédente, par fluide et par bâtiment assujetti. Nous vous accompagnons dans cette démarche.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger"><span class="faq-q">Intervenez-vous uniquement sur l'audit ?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer">Non. Du cadrage réglementaire jusqu'au pilotage opérationnel : audit DDADUE, conformité Décret Tertiaire, GTB/BACS, photovoltaïque, montage CEE et suivi OPERAT — en Île-de-France.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="cta-banner aos">
+      <div style="position:relative;z-index:2">
+        <div style="font-size:48px;margin-bottom:12px">
+          <svg width="64" height="64" viewBox="0 0 80 80" aria-hidden="true" style="display:inline-block"><use href="#totem-happy"/></svg>
+        </div>
+        <h2>Évaluez votre conformité<br><em>en 3 minutes — gratuitement</em></h2>
+        <p>18 thématiques · Score personnalisé · CEE + aides Île-de-France estimatifs · Calendrier des échéances</p>
+        <div class="cta-banner-actions">
+          <a href="evaluez-vous.html" class="btn btn-green btn-lg">Démarrer EcoEvalue 360° →</a>
+          <a href="contact.html" class="btn btn-ghost btn-lg">Contacter le cabinet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg width="32" height="32" viewBox="0 0 80 80" aria-hidden="true"><use href="#totem-smile"/></svg>
+          <span class="footer-logo-name">Eco<span>Verta</span> Consult</span>
+        </div>
+        <p class="footer-lead">Cabinet spécialisé en audit énergétique tertiaire, Décret Tertiaire, BACS et OPERAT en Île-de-France.</p>
+        <div class="footer-social">
+          <a href="https://linkedin.com/company/ecovertaconsul-t/" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+          <a href="https://instagram.com/ecovertaconsult/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-h">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="vos-problematiques.html">Vos Problématiques</a></li>
+          <li><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Nos outils</div>
+        <ul class="footer-links">
+          <li><a href="evaluez-vous.html">EcoEvalue 360° <span class="pill pill-gold" style="font-size:10px;padding:2px 8px">NOUVEAU</span></a></li>
+          <li><a href="planificateur.html">Planificateur DT</a></li>
+          <li><a href="starter-bacs.html">Starter BACS</a></li>
+          <li><a href="simulateur-economies.html">Simulateur Économies</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Contact</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item">📍 1 Centre Commercial de la Tour,<br>93120 La Courneuve</div>
+          <div class="footer-contact-item">📞 <a href="tel:+33651313771">06 51 31 37 71</a></div>
+          <div class="footer-contact-item">✉️ <a href="mailto:contact@ecovertaconsult.fr">contact@ecovertaconsult.fr</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EcoVerta Consult — SIREN 942 219 650</span>
+      <div class="footer-legal-links">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+/* Simulateur économies d'énergie */
+(function(){
+  var TAUX = { gtb:0.22, led:0.35, isol:0.18, pac:0.28, tout:0.40 };
+  var CEE_PRICE = 0.0052;
+  var btn = document.getElementById('sim-btn');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var surf = parseFloat(document.getElementById('sim-surf').value) || 0;
+    var conso = parseFloat(document.getElementById('sim-conso').value) || 0;
+    var type = document.getElementById('sim-type').value;
+    var result = document.getElementById('sim-result');
+    var val = document.getElementById('sim-val');
+    var sub = document.getElementById('sim-sub');
+    if(!surf || !conso || !type){
+      result.classList.remove('visible');
+      alert('Veuillez remplir tous les champs.');
+      return;
+    }
+    var taux = TAUX[type] || 0.25;
+    var eco = Math.round(surf * conso * taux);
+    var cee = Math.round(eco * 20 * CEE_PRICE);
+    val.textContent = eco.toLocaleString('fr-FR') + ' kWh/an';
+    sub.textContent = 'CEE estimatif : ~' + cee.toLocaleString('fr-FR') + ' € · Facteur réduction : −' + Math.round(taux*100) + '%';
+    result.classList.add('visible');
+  });
+})();
+</script>
+</body>
+</html>

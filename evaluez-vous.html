@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoEvalue 360° — Simulateur conformité tertiaire 18 thématiques | EcoVerta Consult</title>
+  <meta name="description" content="Simulateur de pré-diagnostic réglementaire tertiaire : 18 thématiques, score personnalisé, calendrier, CEE et plan de financement indicatif avec aides Île-de-France. EcoVertaConsul't, La Courneuve (93)."/>
+  <script type="application/ld+json">
+  [{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EcoEvalue 360°","description":"Simulateur gratuit de pré-diagnostic réglementaire tertiaire : 18 thématiques, score, calendrier, CEE et plan de financement. EcoVertaConsul't, Île-de-France.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"LocalBusiness","name":"EcoVertaConsul't","address":{"@type":"PostalAddress","streetAddress":"1 Centre Commercial de la Tour","addressLocality":"La Courneuve","postalCode":"93120","addressRegion":"Île-de-France","addressCountry":"FR"},"telephone":"+33651313771","url":"https://www.ecovertaconsult.com"}},
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Ce simulateur remplace-t-il un audit professionnel ?","acceptedAnswer":{"@type":"Answer","text":"Non. EcoEvalue 360° est un pré-diagnostic indicatif. Les résultats doivent être confirmés par une analyse technique détaillée."}},
+  {"@type":"Question","name":"Le bloc financement donne-t-il un montant exact ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le moteur donne une fourchette indicative selon le profil du bâtiment. Les règles d'éligibilité et de cumul doivent être confirmées."}},
+  {"@type":"Question","name":"À qui s'adresse l'outil ?","acceptedAnswer":{"@type":"Answer","text":"Aux propriétaires, bailleurs, exploitants, gestionnaires multi-sites, copropriétés tertiaires, collectivités et établissements recevant du public en Île-de-France."}},
+  {"@type":"Question","name":"Peut-on demander un rapport détaillé ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le formulaire final préremplit une demande de diagnostic détaillé avec vos résultats, priorités et plan de financement indicatif."}}
+  ]}]
+  </script>
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#182126;--dark-2:#10181c;
+  --brand:#18b45b;--brand-2:#42df74;
+  --bg:#f0eeeb;--card:#fff;--ink:#23211f;--muted:#66605c;--line:#ddd5cd;
+  --gold:#c8960e;--gold-2:#f0c040;
+  --shadow:0 14px 36px rgba(0,0,0,.08);
+  --shadow-dark:0 24px 60px rgba(0,0,0,.28);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 14px 44px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(140deg,#131e22 0%,#1d2e34 55%,#0e1a1e 100%);padding:50px 28px 42px;text-align:center;margin-bottom:20px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 25%,rgba(24,180,91,.12) 0 80px,transparent 81px),radial-gradient(ellipse at 85% 15%,rgba(24,180,91,.08) 0 70px,transparent 71px),radial-gradient(ellipse at 50% 100%,rgba(24,180,91,.05) 0 120px,transparent 121px);pointer-events:none}
+.hero-in{position:relative;z-index:2}
+.hero-mascot-top{width:72px;height:72px;margin:0 auto 16px;filter:drop-shadow(0 8px 18px rgba(24,180,91,.35))}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(24,180,91,.16);border:1px solid rgba(24,180,91,.28);color:#7ff5aa;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(24px,4vw,50px);line-height:1;letter-spacing:-.04em;font-weight:900;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.hero-sub{color:rgba(255,255,255,.68);font-size:15px;line-height:1.65;max-width:700px;margin:0 auto 24px}
+.hero-regs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:24px}
+.hero-regs span{padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.62);font-size:11px;font-weight:600}
+.hero-note{margin-top:12px;font-size:12px;color:rgba(255,255,255,.38);line-height:1.5}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:none;border-radius:16px;cursor:pointer;font-size:15px;font-weight:800;transition:.16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-brand{background:linear-gradient(175deg,var(--brand-2),var(--brand));color:#fff;box-shadow:0 12px 26px rgba(24,180,91,.24)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.btn-outline{background:#fff;color:#1a7a3a;border:2px solid #a4d4b2}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-gold{background:linear-gradient(160deg,var(--gold-2),var(--gold));color:#1a1000}
+.btn-sm{min-height:44px;padding:0 20px;font-size:14px}
+
+/* CARDS */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.info-card{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+.info-icon{width:48px;height:48px;border-radius:14px;background:#e8f6ee;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px}
+.info-card h3{font-size:14px;font-weight:800;color:#1a6e3a;margin-bottom:6px}
+.info-card p{font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* LOCAL BAND */
+.local-band{background:#e8f6ee;border:1px solid #b8dfc5;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.local-band p{font-size:13px;line-height:1.6;color:#246b3a;flex:1}
+.local-band strong{color:var(--brand)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.62);backdrop-filter:blur(5px)}
+.modal.open{display:flex}
+.mbox{position:relative;width:min(1180px,100%);max-height:93vh;overflow:hidden;border-radius:26px;background:linear-gradient(155deg,#1c2a30 0%,#131e22 100%);box-shadow:var(--shadow-dark);color:#fff;display:flex;flex-direction:column}
+.mbox-in{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;max-height:93vh}
+
+/* WIZARD HEAD */
+.whead{padding:20px 24px 14px;border-bottom:1px solid rgba(255,255,255,.07);flex:0 0 auto}
+.whead-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wtitle{font-size:clamp(20px,2.5vw,36px);line-height:1;font-weight:900;letter-spacing:-.04em}
+.wtitle em{font-style:normal;color:var(--brand-2)}
+.wsub{font-size:13px;color:rgba(255,255,255,.5);margin-top:5px}
+.xbtn{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:28px;line-height:1}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prog-bg{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--brand-2),var(--brand));border-radius:999px;transition:width .3s ease}
+.prog-txt{font-size:11px;color:rgba(255,255,255,.38);white-space:nowrap}
+.step-title-row{display:flex;align-items:center;gap:10px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 28px}
+.step-name{font-size:15px;font-weight:800;color:#fff}
+.qcount{font-size:11px;color:rgba(255,255,255,.35);margin-left:auto}
+
+/* WIZARD BODY */
+.wbody{padding:18px 24px;overflow-y:auto;flex:1}
+.step-panel{display:none}
+.step-panel.active{display:block}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.qgroup{margin-bottom:18px}
+.qgroup h4{font-size:15px;font-weight:800;color:#fff;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.q-opt{font-size:11px;color:rgba(255,255,255,.38);font-weight:400}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:none;border-radius:11px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.8);padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.14s;text-align:left}
+.chip:hover{background:rgba(255,255,255,.16)}
+.chip.on{background:var(--brand);color:#fff}
+.chip.multi.on{background:rgba(24,180,91,.3);color:#7ff5aa;border:1px solid rgba(24,180,91,.4)}
+.chip.multi{border:1px solid transparent}
+
+@keyframes pulse-green{0%,100%{box-shadow:0 12px 26px rgba(24,180,91,.24)}50%{box-shadow:0 12px 30px rgba(24,180,91,.5)}}
+.btn-brand.pulse{animation:pulse-green .7s ease 2}
+
+/* HELPER */
+.hlp{display:flex;flex-direction:column;justify-content:flex-start;padding-top:4px}
+.hlp-mascot{width:72px;height:72px;margin:0 0 10px auto}
+.hlp-mascot svg{width:100%;height:100%;display:block}
+.bubble{background:#fff;color:#1a1614;border-radius:16px;padding:12px 15px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.bubble strong{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#1a6e3a}
+.bubble span{display:block;font-size:12px;line-height:1.55;color:#66605c}
+.bubble-tip{display:inline-flex;padding:3px 9px;border-radius:999px;background:#e8f6ee;color:#1a6e3a;font-size:11px;font-weight:700;margin-top:7px}
+
+/* WIZARD FOOT */
+.wfoot{padding:12px 24px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto}
+.wfoot .right{display:flex;gap:10px}
+
+/* RESULTS */
+.res-top-cta{background:rgba(24,180,91,.1);border:1px solid rgba(24,180,91,.22);border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.res-top-cta p{font-size:13px;color:rgba(255,255,255,.82);line-height:1.55;flex:1}
+.res-grid{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:16px}
+.score-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-val{font-size:clamp(48px,7vw,84px);font-weight:900;line-height:.9;letter-spacing:-.06em}
+.score-val small{font-size:.35em;color:rgba(255,255,255,.4);font-weight:600}
+.score-bar-bg{width:100%;height:10px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.score-bar-fill{height:100%;border-radius:999px;transition:width .8s cubic-bezier(.34,1.56,.64,1)}
+.score-lbl{font-size:14px;font-weight:800;color:#fff}
+.score-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.55;margin-top:6px;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:10px;text-align:left}
+
+/* Indicateur niveau score */
+.score-gauge{display:flex;gap:4px;margin-top:10px;width:100%}
+.score-gauge-seg{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.1);transition:background .5s}
+.score-gauge-seg.lit-low{background:#ff6b6b}
+.score-gauge-seg.lit-mid{background:var(--gold-2)}
+.score-gauge-seg.lit-high{background:var(--brand-2)}
+
+/* CATEGORIES */
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat-block{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;user-select:none;transition:.15s}
+.cat-header:hover{filter:brightness(1.08)}
+.cat-title{font-size:13px;font-weight:800}
+.cat-badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.cat-toggle{font-size:16px;transition:.2s}
+.cat-block.open .cat-toggle{transform:rotate(180deg)}
+.cat-items{display:none;flex-direction:column;gap:1px}
+.cat-block.open .cat-items{display:flex}
+.reg-item{background:rgba(255,255,255,.03);padding:11px 14px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.reg-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:4px}
+.reg-desc{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5}
+.reg-pill{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;align-self:start;margin-top:2px}
+.reg-pill.ok{background:rgba(24,180,91,.22);color:#7ff5aa}
+.reg-pill.warn{background:rgba(232,128,10,.22);color:#ffd280}
+.reg-pill.no{background:rgba(80,80,80,.22);color:rgba(255,255,255,.45)}
+.sanction-badge{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(224,60,44,.18);color:#ffaaa6;margin-top:4px;display:inline-block}
+
+/* PRIORITIES */
+.prio-box{background:rgba(24,180,91,.07);border:1px solid rgba(24,180,91,.18);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.prio-box h4{font-size:13px;font-weight:800;color:#7ff5aa;margin-bottom:10px}
+.prio-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px}
+.prio-item:last-child{margin-bottom:0}
+.prio-n{width:24px;height:24px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 24px;margin-top:1px}
+.prio-t{font-size:13px;line-height:1.55;color:rgba(255,255,255,.82)}
+
+/* CEE */
+.cee-estimate{background:rgba(200,150,14,.08);border:1px solid rgba(200,150,14,.2);border-radius:16px;padding:13px 16px;margin-bottom:14px}
+.cee-estimate h4{font-size:13px;font-weight:800;color:var(--gold-2);margin-bottom:8px}
+.cee-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.cee-row:last-child{border:none}
+.cee-label{font-size:12px;color:rgba(255,255,255,.75)}
+.cee-val{font-size:12px;font-weight:700;color:var(--gold-2)}
+.cee-total-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;margin-top:3px}
+.cee-total-label{font-size:13px;font-weight:800;color:#fff}
+.cee-total-val{font-size:22px;font-weight:900;color:var(--gold-2);letter-spacing:-.03em}
+
+/* FUNDING */
+.fund-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.fund-mini{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 14px}
+.fund-mini-label{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:4px}
+.fund-mini-val{font-size:22px;font-weight:900}
+.fund-section-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:8px}
+.fund-card{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);margin-bottom:8px}
+.fund-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fund-card-title{font-size:13px;font-weight:800;color:#fff}
+.fund-card-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;margin-top:4px}
+.fund-card-meta{font-size:11px;color:#c4b0f5;margin-top:6px}
+.fund-card-amt{text-align:right;white-space:nowrap}
+.fund-card-amt-main{font-size:13px;font-weight:900}
+.fund-card-amt-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px}
+
+/* Confidence badge */
+.conf-high{color:#7ff5aa}
+.conf-medium{color:var(--gold-2)}
+.conf-low{color:rgba(255,255,255,.45)}
+
+/* CALENDAR */
+.calendar-box{background:rgba(58,159,212,.08);border:1px solid rgba(58,159,212,.2);border-radius:16px;padding:13px 16px;margin-bottom:14px}
+.calendar-box h4{font-size:13px;font-weight:800;color:#7dd4f8;margin-bottom:10px}
+.cal-items{display:flex;flex-direction:column;gap:7px}
+.cal-item{display:flex;align-items:flex-start;gap:10px}
+.cal-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;margin-top:4px}
+.cal-dot.urgent{background:#ff6b6b}
+.cal-dot.soon{background:var(--gold-2)}
+.cal-dot.medium{background:#7dd4f8}
+.cal-dot.long{background:rgba(255,255,255,.3)}
+.cal-date{font-size:11px;font-weight:800;min-width:80px;color:rgba(255,255,255,.7)}
+.cal-label{font-size:12px;color:rgba(255,255,255,.75);line-height:1.45}
+
+/* ALERT */
+.alert-box{background:rgba(130,100,200,.08);border:1px solid rgba(130,100,200,.22);border-radius:16px;padding:13px 16px;margin-bottom:14px}
+.alert-box h4{font-size:13px;font-weight:800;color:#c4b0f5;margin-bottom:8px}
+.alert-form{display:flex;gap:8px;flex-wrap:wrap}
+.alert-form input{flex:1;min-width:180px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);color:#fff;padding:10px 13px;font-size:13px;outline:none}
+.alert-form input::placeholder{color:rgba(255,255,255,.35)}
+
+/* PDF CTA */
+.pdf-cta{background:rgba(240,192,64,.07);border:1px solid rgba(240,192,64,.2);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pdf-cta p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.5;flex:1}
+.res-cta{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cfield{display:grid;gap:5px}
+.cfield.full{grid-column:1/-1}
+.cfield label{font-size:12px;font-weight:700;color:rgba(255,255,255,.65)}
+.cfield input,.cfield textarea{border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07);color:#fff;padding:10px 13px;font-size:14px;outline:none;width:100%}
+.cfield input::placeholder,.cfield textarea::placeholder{color:rgba(255,255,255,.32)}
+.cfield textarea{min-height:120px;resize:vertical}
+.contact-actions{margin-top:12px;display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+
+/* FAQ */
+.faq-section{background:var(--card);border-radius:24px;border:1px solid var(--line);padding:28px 24px;margin-top:20px;box-shadow:var(--shadow)}
+.faq-section h2{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:18px;letter-spacing:-.03em}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border:none}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 0;background:transparent;border:none;cursor:pointer;text-align:left;gap:14px}
+.faq-q{font-size:14px;font-weight:700;color:var(--ink)}
+.faq-icon{width:28px;height:28px;border-radius:8px;background:#e8f6ee;color:var(--brand);display:grid;place-items:center;font-size:18px;font-weight:900;flex:0 0 28px;transition:.2s}
+.faq-answer{display:none;padding:0 0 15px;font-size:13px;line-height:1.7;color:var(--muted)}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-icon{background:var(--brand);color:#fff}
+
+@media(max-width:980px){.info-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.res-grid{grid-template-columns:1fr}.fund-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:12px 10px 32px}.hero{border-radius:20px;padding:36px 14px 30px}.mbox{border-radius:20px}.whead,.wbody{padding:14px 16px}.wfoot{padding:10px 16px;flex-direction:column}.wfoot .right{width:100%}.wfoot .right .btn,.wfoot>.btn{width:100%}.contact-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.res-top-cta{flex-direction:column}}
+  </style>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-mascot-top">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#18b45b"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="28" cy="28" rx="2" ry="3" fill="#0f2218"/><ellipse cx="40" cy="28" rx="2" ry="3" fill="#0f2218"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="hero-badge">🌿 EcoEvalue 360° — Simulateur expert gratuit</div>
+      <h1>Votre conformité réglementaire<br><em>évaluée en 3 minutes</em></h1>
+      <p class="hero-sub">18 thématiques analysées · score personnalisé · calendrier d'échéances · CEE + aides Île-de-France · 3 priorités d'action · plan de financement indicatif.</p>
+      <div class="hero-regs">
+        <span>Décret Tertiaire</span><span>Décret BACS</span><span>Loi APER</span>
+        <span>Audit DDADUE</span><span>BEGES</span><span>CSRD</span>
+        <span>IRVE</span><span>ENR toiture</span><span>Amiante</span>
+        <span style="background:rgba(240,192,64,.18);border-color:rgba(240,192,64,.35);color:#f0c040">DPE / EPBD ✦</span>
+        <span style="background:rgba(240,192,64,.18);border-color:rgba(240,192,64,.35);color:#f0c040">ISO 50001 ✦</span>
+        <span style="background:rgba(240,192,64,.18);border-color:rgba(240,192,64,.35);color:#f0c040">PFAS ✦</span>
+        <span style="background:rgba(58,159,212,.18);border-color:rgba(58,159,212,.35);color:#7dd4f8">Bail Vert ✦✦</span>
+        <span style="background:rgba(58,159,212,.18);border-color:rgba(58,159,212,.35);color:#7dd4f8">Plan Sobriété ✦✦</span>
+        <span style="background:rgba(58,159,212,.18);border-color:rgba(58,159,212,.35);color:#7dd4f8">RE2020 ✦✦</span>
+        <span style="background:rgba(58,159,212,.18);border-color:rgba(58,159,212,.35);color:#7dd4f8">Industrie Verte ✦✦</span>
+        <span style="background:rgba(58,159,212,.18);border-color:rgba(58,159,212,.35);color:#7dd4f8">DPE Copro ✦✦</span>
+        <span style="background:rgba(200,150,14,.18);border-color:rgba(200,150,14,.35);color:#f0c040">CEE + Aides IDF 💶</span>
+      </div>
+      <button class="btn btn-brand" id="open-wizard">Démarrer mon évaluation →</button>
+      <p class="hero-note">Outil indicatif · EcoVertaConsul't · La Courneuve (93) · Île-de-France · 06 51 31 37 71</p>
+    </div>
+  </section>
+
+  <div class="info-grid">
+    <div class="info-card"><div class="info-icon">🏛️</div><h3>18 thématiques</h3><p>Conformité réglementaire complète : énergie, CO2, mobilité, baux, santé et obligations spécifiques secteur public.</p></div>
+    <div class="info-card"><div class="info-icon">📅</div><h3>Calendrier & priorités</h3><p>Visualisez les prochaines échéances par urgence et recevez vos 3 priorités d'action personnalisées.</p></div>
+    <div class="info-card"><div class="info-icon">💶</div><h3>CEE + Aides Île-de-France</h3><p>CEE 6ème période avec zones climatiques + aides régionales IDF, Fonds Vert, aides ADEME et dispositifs locaux.</p></div>
+  </div>
+
+  <div class="local-band">
+    <span style="font-size:28px">📍</span>
+    <p><strong>EcoVertaConsul't</strong> — Bureau d'études basé à La Courneuve (93), accompagnant les acteurs du tertiaire en <strong>Île-de-France</strong> sur la conformité réglementaire, l'audit énergétique, la GTB/BACS et les plans de financement CEE.</p>
+    <button class="btn btn-dark btn-sm" id="open-wizard-2">Tester l'outil →</button>
+  </div>
+
+  <div class="faq-section">
+    <h2>Questions fréquentes</h2>
+    <div id="ev360-faq">
+      <div class="faq-item open"><button class="faq-btn"><span class="faq-q">Ce simulateur remplace-t-il un audit professionnel ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Non. EcoEvalue 360° est un pré-diagnostic indicatif. Les résultats doivent être confirmés par une analyse technique détaillée. Pour un diagnostic certifié, contactez EcoVertaConsul't — premier échange offert.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span class="faq-q">Le bloc financement donne-t-il un montant exact ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Non. Le moteur calcule une fourchette indicative selon le profil du bâtiment, la zone climatique et les travaux supposés. Les règles d'éligibilité, de cumul et les montants finaux doivent être confirmés lors d'un audit.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span class="faq-q">À qui s'adresse l'outil ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Aux propriétaires, bailleurs, exploitants, gestionnaires multi-sites, copropriétés tertiaires, collectivités et établissements recevant du public — principalement en Île-de-France.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span class="faq-q">Peut-on demander un rapport détaillé ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Oui. Le formulaire final préremplit une demande de diagnostic complet avec vos résultats, priorités et plan de financement indicatif vers <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="92f1fdfce6f3f1e6d2f7f1fde4f7e0e6f3f1fdfce1e7fee6bcf4e0">[email&#160;protected]</a>.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal-wizard">
+  <div class="mbox">
+    <div class="mbox-in">
+      <div class="whead">
+        <div class="whead-top">
+          <div><div class="wtitle">EcoEvalue <em>360°</em></div><div class="wsub">Pré-diagnostic réglementaire + moteur financement IDF</div></div>
+          <button class="xbtn" id="close-wizard">×</button>
+        </div>
+        <div class="prog-row">
+          <div class="prog-bg"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+          <span class="prog-txt" id="pTxt">Étape 1/4</span>
+        </div>
+        <div class="step-title-row">
+          <div class="step-num" id="sNum">1</div>
+          <div class="step-name" id="sName">Votre bâtiment</div>
+          <span class="qcount" id="qCount"></span>
+        </div>
+      </div>
+
+      <div class="wbody">
+        <!-- STEP 0 -->
+        <div class="step-panel active" id="sp0">
+          <div class="two-col">
+            <div>
+              <div class="qgroup"><h4>Activité principale</h4><div class="chips" id="c-act"><button class="chip" data-v="bureaux">Bureaux</button><button class="chip" data-v="hotellerie">Hôtellerie</button><button class="chip" data-v="commerce">Commerce / Retail</button><button class="chip" data-v="sante">Santé / Médico-social</button><button class="chip" data-v="enseignement">Enseignement</button><button class="chip" data-v="collectivite">Collectivité</button><button class="chip" data-v="logistique">Logistique / Mixte</button><button class="chip" data-v="autre">Autre tertiaire</button></div></div>
+              <div class="qgroup"><h4>Surface tertiaire totale</h4><div class="chips" id="c-surf"><button class="chip" data-v="<500">&lt; 500 m²</button><button class="chip" data-v="500-1000">500 à 1 000 m²</button><button class="chip" data-v="1000-5000">1 000 à 5 000 m²</button><button class="chip" data-v=">5000">&gt; 5 000 m²</button></div></div>
+              <div class="qgroup"><h4>Année de construction</h4><div class="chips" id="c-year"><button class="chip" data-v="avant1997">Avant 1997</button><button class="chip" data-v="1997-2010">1997 — 2010</button><button class="chip" data-v="apres2010">Après 2010</button></div></div>
+              <div class="qgroup"><h4>Zone climatique <span class="q-opt">(optionnel)</span></h4><div class="chips" id="c-zone"><button class="chip" data-v="H1a">H1a — Paris / IDF</button><button class="chip" data-v="H1b">H1b — Nord-Est</button><button class="chip" data-v="H2">H2 — Centre-Ouest</button><button class="chip" data-v="H3">H3 — Méditerranée</button></div></div>
+              <div class="qgroup"><h4>Statut du bâtiment <span class="q-opt">(optionnel)</span></h4><div class="chips" id="c-statut"><button class="chip" data-v="proprio-occup">Propriétaire occupant</button><button class="chip" data-v="bailleur">Bailleur avec locataires</button><button class="chip" data-v="locataire">Locataire</button><button class="chip" data-v="copro">Copropriété mixte</button></div></div>
+              <div class="qgroup"><h4>Construction neuve ou rénovation majeure ? <span class="q-opt">(optionnel)</span></h4><div class="chips" id="c-neuf"><button class="chip" data-v="oui-neuf">Oui — construction neuve</button><button class="chip" data-v="oui-renov">Oui — rénovation lourde assimilée neuf</button><button class="chip" data-v="non">Non</button></div></div>
+            </div>
+            <div class="hlp"><div class="hlp-mascot"><svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="bubble"><strong>Votre bâtiment</strong><span>Qualifie le Décret Tertiaire, l'Amiante RAAT, le Bail Vert, la RE2020 et le DPE copropriété. La zone climatique améliore le calcul CEE.</span><span class="bubble-tip">📋 3 obligatoires · 3 optionnelles</span></div></div>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-panel" id="sp1">
+          <div class="two-col">
+            <div>
+              <div class="qgroup"><h4>Systèmes présents <span class="q-opt">(plusieurs choix)</span></h4><div class="chips" id="c-sys"><button class="chip multi" data-v="chauffage">Chauffage</button><button class="chip multi" data-v="clim">Climatisation</button><button class="chip multi" data-v="ventilation">Ventilation</button><button class="chip multi" data-v="ecs">ECS</button><button class="chip multi" data-v="eclairage">Éclairage technique</button></div></div>
+              <div class="qgroup"><h4>Puissance utile totale CVC / ECS</h4><div class="chips" id="c-power"><button class="chip" data-v="<70">&lt; 70 kW</button><button class="chip" data-v="70-290">70 à 290 kW</button><button class="chip" data-v=">290">&gt; 290 kW</button><button class="chip" data-v="nspp">Je ne sais pas</button></div></div>
+              <div class="qgroup"><h4>Parking extérieur sur le site ?</h4><div class="chips" id="c-park"><button class="chip" data-v=">1500">Oui — &gt; 1 500 m²</button><button class="chip" data-v="<1500">Oui — &lt; 1 500 m²</button><button class="chip" data-v="non">Non</button><button class="chip" data-v="nspp">Je ne sais pas</button></div></div>
+            </div>
+            <div class="hlp"><div class="hlp-mascot"><svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="bubble"><strong>Systèmes et parking</strong><span>Oriente BACS/GTB, parking, IRVE et potentiel ombrières/photovoltaïque.</span><span class="bubble-tip">⚡ Puissance CVC = donnée clé CEE</span></div></div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-panel" id="sp2">
+          <div class="two-col">
+            <div>
+              <div class="qgroup"><h4>Consommation annuelle estimée</h4><div class="chips" id="c-conso"><button class="chip" data-v="<1">&lt; 1 GWh/an</button><button class="chip" data-v="1-2.75">1 à 2,75 GWh/an</button><button class="chip" data-v=">2.75">&gt; 2,75 GWh/an</button><button class="chip" data-v="nspp">Je ne sais pas</button></div></div>
+              <div class="qgroup"><h4>Effectif salarié</h4><div class="chips" id="c-staff"><button class="chip" data-v="<50">&lt; 50 salariés</button><button class="chip" data-v="50-250">50 à 250 salariés</button><button class="chip" data-v="250-500">250 à 500 salariés</button><button class="chip" data-v=">500">&gt; 500 salariés</button><button class="chip" data-v="nspp">Je ne sais pas</button></div></div>
+              <div class="qgroup"><h4>Travaux de rénovation prévus ?</h4><div class="chips" id="c-trav"><button class="chip" data-v="oui-lourd">Oui — rénovation lourde</button><button class="chip" data-v="oui-leger">Oui — travaux légers</button><button class="chip" data-v="non">Non</button></div></div>
+              <div class="qgroup"><h4>Énergie de chauffage principale</h4><div class="chips" id="c-chauff"><button class="chip" data-v="elec">Électricité</button><button class="chip" data-v="gaz">Gaz naturel</button><button class="chip" data-v="fioul">Fioul</button><button class="chip" data-v="rcu">Réseau chaleur urbain</button><button class="chip" data-v="mixte">Mixte</button></div></div>
+              <div class="qgroup"><h4>Classe DPE actuelle <span class="q-opt">(optionnel)</span></h4><div class="chips" id="c-dpe"><button class="chip" data-v="AB">A ou B</button><button class="chip" data-v="CD">C ou D</button><button class="chip" data-v="E">E</button><button class="chip" data-v="FG">F ou G</button><button class="chip" data-v="nspp">Non réalisé / Ne sais pas</button></div></div>
+              <div class="qgroup"><h4>Certification ISO 50001 en place ?</h4><div class="chips" id="c-iso"><button class="chip" data-v="oui">Oui — certifié</button><button class="chip" data-v="non">Non</button><button class="chip" data-v="encours">En cours</button></div></div>
+            </div>
+            <div class="hlp"><div class="hlp-mascot"><svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="bubble"><strong>Énergie et structure</strong><span>Alimente le moteur audit, DPE, reporting CO2 et le calcul de financement. L'énergie de chauffage conditionne plusieurs fiches CEE.</span><span class="bubble-tip">📅 DDADUE : échéance oct. 2026</span></div></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-panel" id="sp3">
+          <div class="two-col">
+            <div>
+              <div class="qgroup"><h4>Niveau de pilotage GTB existant</h4><div class="chips" id="c-gtb"><button class="chip" data-v="aucun">Aucun pilotage structuré</button><button class="chip" data-v="partiel">Pilotage partiel</button><button class="chip" data-v="gtb">GTB / supervision en place</button></div></div>
+              <div class="qgroup"><h4>Objectif principal</h4><div class="chips" id="c-goal"><button class="chip" data-v="conformite">Sécuriser ma conformité</button><button class="chip" data-v="economies">Réduire mes consommations</button><button class="chip" data-v="photovoltaique">Étudier le photovoltaïque</button><button class="chip" data-v="tout">Les 3 à la fois</button></div></div>
+              <div class="qgroup"><h4>Souhaitez-vous un diagnostic détaillé ?</h4><div class="chips" id="c-diag"><button class="chip" data-v="oui">Oui, je souhaite être contacté</button><button class="chip" data-v="non">Non, juste les résultats</button></div></div>
+            </div>
+            <div class="hlp"><div class="hlp-mascot"><svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="bubble"><strong>Dernière étape</strong><span>On consolide la lecture réglementaire, le score, le plan de financement CEE + aides IDF, les priorités et le calendrier.</span><span class="bubble-tip">🎯 Résultats en quelques secondes</span></div></div>
+          </div>
+        </div>
+
+        <!-- STEP 4 : RESULTS -->
+        <div class="step-panel" id="sp4">
+          <div class="res-top-cta">
+            <p>Votre pré-diagnostic est prêt. <strong>Pour un rapport structuré</strong> avec recommandations et plan d'action, contactez-nous — premier échange offert.</p>
+            <button class="btn btn-brand btn-sm" id="res-contact-top">Recevoir mon rapport →</button>
+          </div>
+          <div class="res-grid">
+            <div class="score-box">
+              <div class="score-val" id="scoreVal">—<small>/100</small></div>
+              <div class="score-bar-bg"><div class="score-bar-fill" id="scoreFill" style="width:0%"></div></div>
+              <div class="score-lbl" id="scoreLbl">—</div>
+              <div class="score-gauge" id="scoreGauge"></div>
+              <div class="score-desc" id="scoreDesc">Le score reflète votre niveau d'exposition réglementaire global et le volume d'actions à structurer sur 18 thématiques.</div>
+            </div>
+            <div class="cats" id="catsGrid"></div>
+          </div>
+          <div class="prio-box"><h4>Vos 3 priorités d'action</h4><div id="prioList"></div></div>
+          <div class="calendar-box" id="calBox" style="display:none"><h4>📅 Vos prochaines échéances à surveiller</h4><div class="cal-items" id="calItems"></div></div>
+          <div class="cee-estimate" id="ceeBox" style="display:none"><h4>💶 CEE estimatif — fourchette indicative</h4><div id="ceeRows"></div><div class="cee-total-row"><span class="cee-total-label">CEE estimatif total</span><span class="cee-total-val" id="ceeTotal">—</span></div></div>
+          <div class="cee-estimate" id="fundingBox" style="display:none">
+            <h4>🏦 Plan de financement indicatif — CEE + aides Île-de-France</h4>
+            <div class="fund-grid">
+              <div class="fund-mini"><div class="fund-mini-label">CEE mobilisable estimatif</div><div class="fund-mini-val" id="fundingCeeTotal" style="color:#f0c040">—</div><div id="fundingConfidence" style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.75)">—</div></div>
+              <div class="fund-mini"><div class="fund-mini-label">Autres aides potentielles</div><div class="fund-mini-val" id="fundingAidCount" style="color:#7dd4f8">—</div><div style="margin-top:6px;font-size:12px;color:rgba(255,255,255,.6)">CEE non cumulable par opération</div></div>
+            </div>
+            <div style="margin-top:14px"><div class="fund-section-title" style="color:#f0c040">CEE estimatifs — 6ème période (2026-2030)</div><div id="fundingCeeList"></div></div>
+            <div style="margin-top:14px"><div class="fund-section-title" style="color:#7dd4f8">Autres aides mobilisables — dont aides Île-de-France</div><div id="fundingAidList"></div></div>
+            <div style="margin-top:14px"><div class="fund-section-title" style="color:#c4b0f5">Données à confirmer</div><div id="fundingMissingList"></div></div>
+            <div style="margin-top:14px"><div class="fund-section-title" style="color:#7ff5aa">Prochaines vérifications suggérées</div><div id="fundingChecksList"></div></div>
+          </div>
+          <div class="pdf-cta"><p>📄 <strong>Rapport détaillé sur demande</strong> — synthèse réglementaire, priorités, plan de financement et points à confirmer.</p><button class="btn btn-gold btn-sm" id="res-pdf">Demander mon rapport →</button></div>
+          <div class="alert-box"><h4>🔔 Rappel email — 3 mois avant chaque échéance réglementaire</h4><div class="alert-form"><input id="alert-email" type="email" placeholder="votre@email.fr"/><button class="btn btn-sm" style="background:rgba(130,100,200,.3);color:#c4b0f5;border:1px solid rgba(130,100,200,.4);font-weight:700;flex:0 0 auto" id="alert-btn">M'alerter</button></div><p id="alert-msg" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;display:none"></p></div>
+          <div class="res-cta"><button class="btn btn-outline btn-sm" id="res-restart">Recommencer</button><button class="btn btn-brand btn-sm" id="res-contact">Recevoir mon diagnostic complet</button></div>
+        </div>
+
+        <!-- STEP 5 : CONTACT -->
+        <div class="step-panel" id="sp5">
+          <p style="font-size:14px;color:rgba(255,255,255,.65);margin-bottom:4px">Le bouton d'envoi ouvre votre messagerie avec les informations préremplies.</p>
+          <div class="contact-grid">
+            <div class="cfield"><label>Nom / Société</label><input id="cn-n" type="text" placeholder="Société ou nom"/></div>
+            <div class="cfield"><label>Email professionnel</label><input id="cn-e" type="email" placeholder="nom@entreprise.fr"/></div>
+            <div class="cfield"><label>Téléphone</label><input id="cn-p" type="tel" placeholder="06 00 00 00 00"/></div>
+            <div class="cfield"><label>Objet</label><input id="cn-s" type="text" value="Demande diagnostic EcoEvalue 360° — EcoVertaConsul't"/></div>
+            <div class="cfield full"><label>Message</label><textarea id="cn-m" placeholder="Décrivez votre bâtiment et votre besoin…"></textarea></div>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-ghost btn-sm" id="cn-back">← Retour aux résultats</button>
+            <button class="btn btn-brand btn-sm" id="cn-send">Envoyer ma demande</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wfoot">
+        <button class="btn btn-ghost btn-sm" id="prevBtn" style="display:none">← Précédent</button>
+        <div class="right"><button class="btn btn-brand btn-sm" id="nextBtn">Suivant →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function(){
+  var EMAIL = 'contact@ecovertaconsult.fr';
+
+  function el(id){ return document.getElementById(id); }
+  function qsa(sel,ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(sel)); }
+
+  /* STATE */
+  var st = {
+    step:0, act:null, surf:null, year:null, zone:null, statut:null, neuf:null,
+    sys:[], power:null, park:null,
+    conso:null, staff:null, trav:null, chauff:null, dpe:null, iso:null,
+    gtb:null, goal:null, diag:null
+  };
+
+  var TITLES = ['Votre bâtiment','Systèmes & Parking','Énergie & Structure','Objectif & Pilotage','Vos résultats','Nous contacter'];
+  var QCOUNTS = ['3 obligatoires · 3 optionnelles','2 obligatoires','5 obligatoires · 1 optionnelle','2 obligatoires','',''];
+
+  /* OPEN / CLOSE */
+  function openW(){ el('modal-wizard').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeW(){ el('modal-wizard').classList.remove('open'); document.body.style.overflow=''; }
+  el('open-wizard').addEventListener('click', openW);
+  el('open-wizard-2').addEventListener('click', openW);
+  el('close-wizard').addEventListener('click', closeW);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeW(); });
+
+  /* BINDINGS — FIX: bindMulti appelle aussi updateNext */
+  function bindSingle(id, key){
+    var c = el(id); if(!c) return;
+    qsa('[data-v]', c).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        qsa('[data-v]', c).forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        st[key] = btn.getAttribute('data-v');
+        updateNext();
+      });
+    });
+  }
+
+  function bindMulti(id, key){
+    var c = el(id); if(!c) return;
+    qsa('[data-v]', c).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btn.classList.toggle('on');
+        var v = btn.getAttribute('data-v');
+        var idx = st[key].indexOf(v);
+        if(idx >= 0) st[key].splice(idx,1); else st[key].push(v);
+        updateNext(); /* FIX: manquait dans la version précédente */
+      });
+    });
+  }
+
+  bindSingle('c-act','act'); bindSingle('c-surf','surf'); bindSingle('c-year','year');
+  bindSingle('c-zone','zone'); bindSingle('c-statut','statut'); bindSingle('c-neuf','neuf');
+  bindSingle('c-power','power'); bindSingle('c-park','park');
+  bindSingle('c-conso','conso'); bindSingle('c-staff','staff'); bindSingle('c-trav','trav');
+  bindSingle('c-chauff','chauff'); bindSingle('c-dpe','dpe'); bindSingle('c-iso','iso');
+  bindSingle('c-gtb','gtb'); bindSingle('c-goal','goal'); bindSingle('c-diag','diag');
+  bindMulti('c-sys','sys');
+
+  /* CAN NEXT */
+  function canNext(){
+    if(st.step===0) return !!(st.act && st.surf && st.year);
+    if(st.step===1) return !!(st.power && st.park);
+    if(st.step===2) return !!(st.conso && st.staff && st.trav && st.chauff && st.iso);
+    if(st.step===3) return !!(st.gtb && st.goal);
+    return true;
+  }
+
+  function updateNext(){
+    var ok = canNext(), btn = el('nextBtn'), was = btn.disabled;
+    btn.disabled = !ok;
+    if(ok && was){ btn.classList.add('pulse'); setTimeout(function(){ btn.classList.remove('pulse'); }, 1500); }
+  }
+
+  function goToStep(s){
+    st.step = s;
+    qsa('.step-panel').forEach(function(p,i){ p.classList.toggle('active', i===s); });
+    el('prevBtn').style.display = (s>0 && s!==5) ? 'inline-flex' : 'none';
+    var nxt = el('nextBtn');
+    if(s===4||s===5){ nxt.style.display='none'; }
+    else { nxt.style.display='inline-flex'; nxt.disabled=!canNext(); nxt.textContent = s===3?'Voir mes résultats →':'Suivant →'; }
+    el('pFill').style.width = Math.round((Math.min(s,3)/3)*100)+'%';
+    el('pTxt').textContent = 'Étape '+(Math.min(s,3)+1)+'/4';
+    el('sNum').textContent = Math.min(s+1,4);
+    el('sName').textContent = TITLES[s];
+    el('qCount').textContent = QCOUNTS[s]||'';
+    if(s===4) renderResults();
+  }
+
+  el('nextBtn').addEventListener('click', function(){ if(!canNext()) return; goToStep(st.step+1); });
+  el('prevBtn').addEventListener('click', function(){ goToStep(st.step-1); });
+
+  /* ===== EVAL FUNCTIONS ===== */
+  function evalDT(){
+    if(st.surf==='1000-5000'||st.surf==='>5000') return{s:'ok',l:'Concerné',t:'Surface tertiaire importante : le Décret Tertiaire doit être cadré et piloté.'};
+    if(st.surf==='500-1000') return{s:'warn',l:'À vérifier',t:'Le périmètre exact reste à confirmer selon le patrimoine et les regroupements.'};
+    return{s:'no',l:'Faible exposition',t:'Sous le seuil principal à première lecture.'};
+  }
+  function evalBACS(){
+    if(st.power==='>290') return{s:'ok',l:'Prioritaire',t:'Puissance CVC élevée : le sujet GTB / BACS doit être traité en priorité.',sanction:'Vérifier l\'obligation exacte et le niveau d\'équipement requis'};
+    if(st.power==='70-290') return{s:'warn',l:'À anticiper',t:'Puissance intermédiaire : préparer la montée en conformité GTB / BACS avant 2030.'};
+    if(st.power==='<70') return{s:'no',l:'Faible exposition',t:'Puissance a priori sous le seuil principal du sujet BACS.'};
+    return{s:'warn',l:'À qualifier',t:'La puissance utile totale CVC / ECS doit être confirmée.'};
+  }
+  function evalAPER(){
+    if(st.park==='>1500') return{s:'ok',l:'À traiter',t:'Parking important : ombrières photovoltaïques à étudier en priorité.'};
+    if(st.park==='<1500') return{s:'warn',l:'Hors seuil probable',t:'Parking présent mais vraisemblablement sous le seuil principal.'};
+    if(st.park==='non') return{s:'no',l:'Non concerné',t:'Pas de parking extérieur identifié.'};
+    return{s:'warn',l:'À qualifier',t:'La surface exacte du parking reste à confirmer.'};
+  }
+  function evalDDADUE(){
+    if(st.iso==='oui' && st.conso==='>2.75') return{s:'no',l:'À confirmer',t:'La certification ISO 50001 peut modifier ou exempter du besoin d\'audit réglementaire.'};
+    if(st.conso==='>2.75') return{s:'ok',l:'À cadrer',t:'Consommation élevée : audit énergétique DDADUE à vérifier rapidement avant oct. 2026.'};
+    if(st.conso==='1-2.75') return{s:'warn',l:'Seuil proche',t:'Consolider les données énergétiques et surveiller le franchissement du seuil.'};
+    if(st.conso==='<1') return{s:'no',l:'Faible exposition',t:'Consommation sous le seuil principal à première lecture.'};
+    return{s:'warn',l:'À mesurer',t:'La consommation annuelle reste à consolider.'};
+  }
+  function evalBEGES(){
+    if(st.staff==='>500'||st.staff==='250-500') return{s:'ok',l:'À vérifier',t:'Effectif élevé : obligations de reporting carbone (BEGES) à examiner.'};
+    if(st.staff==='50-250') return{s:'warn',l:'À surveiller',t:'Le sujet carbone peut devenir structurant selon l\'organisation et les seuils CSRD.'};
+    return{s:'no',l:'Non prioritaire',t:'Pas d\'exposition forte identifiée à ce stade.'};
+  }
+  function evalCSRD(){
+    if(st.staff==='>500'||st.staff==='250-500') return{s:'ok',l:'Potentiel',t:'Vérifier les seuils de taille, de chiffre d\'affaires et le périmètre du reporting CSRD.'};
+    return{s:'no',l:'Faible exposition',t:'Sous les grands seuils de taille à première lecture.'};
+  }
+  function evalIRVE(){
+    if(st.park==='>1500'||st.park==='<1500') return{s:'ok',l:'À vérifier',t:'Présence d\'un parking : le sujet IRVE mérite une vérification selon le nombre de places.'};
+    return{s:'no',l:'Non concerné',t:'Pas de parking identifié.'};
+  }
+  function evalENR(){
+    if(st.trav==='oui-lourd') return{s:'ok',l:'À intégrer',t:'La rénovation lourde peut déclencher des obligations ENR ou opportunités sur toiture.'};
+    if(st.trav==='oui-leger') return{s:'warn',l:'À préciser',t:'Qualifier précisément la nature des travaux pour évaluer l\'obligation ENR toiture.'};
+    return{s:'no',l:'Non déclenché',t:'Aucune rénovation lourde identifiée.'};
+  }
+  function evalAmiante(){
+    if(st.year==='avant1997' && (st.trav==='oui-leger'||st.trav==='oui-lourd')) return{s:'ok',l:'Prioritaire',t:'Bâtiment ancien + travaux : repérage amiante avant travaux (RAAT) à anticiper.',sanction:'Vérifier la mission réglementaire avant intervention'};
+    if(st.year==='avant1997') return{s:'warn',l:'Vigilance',t:'Bâtiment ancien : vigilance avant toute intervention future.'};
+    return{s:'no',l:'Risque réduit',t:'Bâtiment plus récent, risque amiante faible.'};
+  }
+  function evalDPE(){
+    if(st.dpe==='FG') return{s:'ok',l:'Prioritaire',t:'Classe F ou G : construire une trajectoire de rénovation est stratégique pour la valeur du bien.'};
+    if(st.dpe==='E') return{s:'warn',l:'À surveiller',t:'Classe E : anticiper les exigences EPBD et préparer un plan d\'amélioration.'};
+    if(st.chauff==='elec') return{s:'warn',l:'À analyser',t:'Chauffage électrique : le nouveau coefficient DPE 1,9 (jan. 2026) peut dégrader la classe.'};
+    return{s:'no',l:'Situation correcte',t:'Pas d\'alerte DPE forte à ce stade.'};
+  }
+  function evalISO50001(){
+    if(st.iso==='oui') return{s:'no',l:'Structuré',t:'Management de l\'énergie certifié ISO 50001 en place.'};
+    if(st.iso==='encours') return{s:'warn',l:'En cours',t:'La certification est en préparation — permet d\'exempter de l\'audit DDADUE.'};
+    if(st.conso==='>2.75') return{s:'ok',l:'À étudier',t:'ISO 50001 économiquement pertinente sur ce profil : exempte de l\'audit DDADUE (4-12 k€).'};
+    return{s:'no',l:'Optionnel',t:'Pas une priorité absolue à ce stade de consommation.'};
+  }
+  function evalPFAS(){
+    if(st.year==='avant1997' && (st.trav==='oui-lourd'||st.trav==='oui-leger')) return{s:'ok',l:'À vérifier',t:'Bâtiment avant 1997 + travaux : vérification PFAS à inclure dans le diagnostic avant travaux.',sanction:'Responsabilité pénale et civile en cas d\'exposition'};
+    if(st.year==='avant1997') return{s:'warn',l:'Présence possible',t:'Bâtiment ancien : inventaire préventif utile avant tout travaux futur.'};
+    return{s:'no',l:'Risque réduit',t:'Pas d\'exposition forte identifiée à ce stade.'};
+  }
+  function evalBailVert(){
+    if(st.statut==='bailleur' && (st.surf==='1000-5000'||st.surf==='>5000')) return{s:'ok',l:'À examiner',t:'Bailleur avec surface importante : vérifier l\'annexe environnementale (Bail Vert) et les obligations associées.'};
+    if(st.statut==='locataire') return{s:'warn',l:'À relire',t:'Vérifier les engagements du bail et de l\'annexe environnementale.'};
+    if(st.statut==='bailleur') return{s:'warn',l:'À qualifier',t:'Statut bailleur identifié — périmètre exact à confirmer selon la surface.'};
+    if(!st.statut) return{s:'warn',l:'Non renseigné',t:'Précisez le statut pour évaluer l\'obligation Bail Vert.'};
+    return{s:'no',l:'Non prioritaire',t:'Pas d\'alerte forte identifiée.'};
+  }
+  function evalSobriete(){
+    if(st.staff==='>500') return{s:'ok',l:'Obligatoire',t:'Effectif >500 : plan de sobriété énergétique annuel obligatoire. Objectif -10% vs 2019.'};
+    if(st.staff==='250-500') return{s:'warn',l:'À anticiper',t:'Effectif 250-500 : structurer le pilotage énergétique et les indicateurs est recommandé.'};
+    return{s:'no',l:'Non obligatoire',t:'Pas de signal fort à ce stade.'};
+  }
+  function evalRE2020(){
+    if(st.neuf==='oui-neuf') return{s:'ok',l:'Applicable',t:'Projet neuf : les exigences RE2020 doivent être intégrées dès la conception (mai 2026 pour le tertiaire).'};
+    if(st.neuf==='oui-renov') return{s:'warn',l:'À qualifier',t:'Vérifier si l\'opération bascule dans le champ assimilé neuf au sens RE2020.'};
+    if(!st.neuf) return{s:'warn',l:'Non renseigné',t:'Le caractère neuf / assimilé neuf n\'est pas précisé.'};
+    return{s:'no',l:'Non applicable',t:'Pas de construction neuve identifiée.'};
+  }
+  function evalEPBD(){
+    if(st.dpe==='FG') return{s:'ok',l:'Exposé',t:'Classe F ou G : rénovation à programmer d\'ici 2027-2030 pour atteindre la classe E minimum.'};
+    if(st.dpe==='E') return{s:'warn',l:'À surveiller',t:'Classe E : obligation de rénovation vers D attendue à horizon 2033. Anticiper dès maintenant.'};
+    return{s:'no',l:'Situation correcte',t:'Pas d\'alerte EPBD forte à ce stade.'};
+  }
+  function evalIndustrieVerte(){
+    if(st.act==='collectivite') return{s:'warn',l:'À anticiper',t:'Les critères environnementaux dans les marchés publics >10M€ sont renforcés depuis 2027.'};
+    return{s:'no',l:'Impact indirect',t:'Impact surtout indirect selon vos marchés et vos clients collectivités.'};
+  }
+  function evalDPECopro(){
+    if(st.statut==='copro') return{s:'ok',l:'À vérifier',t:'Statut copropriété : vérifier l\'obligation DPE collectif et la stratégie de rénovation collective.'};
+    return{s:'no',l:'Non concerné',t:'Pas de copropriété identifiée.'};
+  }
+
+  /* CATEGORIES */
+  var CATS = [
+    {id:'energie',label:'Énergie & Performance',color:'rgba(24,180,91,.18)',border:'rgba(24,180,91,.3)',text:'#7ff5aa'},
+    {id:'co2',label:'CO2 & Reporting',color:'rgba(130,100,200,.15)',border:'rgba(130,100,200,.28)',text:'#c4b0f5'},
+    {id:'mobilite',label:'Mobilité & ENR',color:'rgba(58,159,212,.15)',border:'rgba(58,159,212,.28)',text:'#7dd4f8'},
+    {id:'immobilier',label:'Baux & Immobilier',color:'rgba(240,192,64,.12)',border:'rgba(240,192,64,.25)',text:'#f0c040'},
+    {id:'sante',label:'Santé & Sécurité',color:'rgba(232,80,60,.12)',border:'rgba(232,80,60,.25)',text:'#ffaaa6'}
+  ];
+
+  var ALL_REGS = [
+    {cat:'energie',  name:'Décret Tertiaire',  fn:evalDT},
+    {cat:'energie',  name:'Décret BACS',       fn:evalBACS},
+    {cat:'mobilite', name:'Loi APER',          fn:evalAPER},
+    {cat:'energie',  name:'Audit DDADUE',      fn:evalDDADUE},
+    {cat:'co2',      name:'BEGES',             fn:evalBEGES},
+    {cat:'co2',      name:'CSRD',              fn:evalCSRD},
+    {cat:'mobilite', name:'IRVE',              fn:evalIRVE},
+    {cat:'mobilite', name:'ENR Toiture',       fn:evalENR},
+    {cat:'sante',    name:'Amiante',           fn:evalAmiante},
+    {cat:'energie',  name:'DPE',              fn:evalDPE},
+    {cat:'energie',  name:'ISO 50001',         fn:evalISO50001},
+    {cat:'sante',    name:'PFAS',             fn:evalPFAS},
+    {cat:'immobilier',name:'Bail Vert',        fn:evalBailVert},
+    {cat:'energie',  name:'Plan Sobriété',     fn:evalSobriete},
+    {cat:'mobilite', name:'RE2020',            fn:evalRE2020},
+    {cat:'immobilier',name:'EPBD / DPE',       fn:evalEPBD},
+    {cat:'sante',    name:'Industrie Verte',   fn:evalIndustrieVerte},
+    {cat:'immobilier',name:'DPE Copropriété',  fn:evalDPECopro}
+  ];
+
+  function calcScore(){
+    var s = 16;
+    ALL_REGS.forEach(function(r){ var e=r.fn(); if(e.s==='ok') s+=5; else if(e.s==='warn') s+=2; });
+    if(st.goal==='tout') s+=3;
+    if(st.conso==='>2.75') s+=3;
+    if(st.surf==='>5000') s+=3;
+    if(st.power==='>290') s+=2;
+    return Math.min(Math.max(s,12),96);
+  }
+
+  /* ===== MOTEUR FINANCEMENT V3 — ZONES CLIMATIQUES + AIDES IDF ===== */
+
+  /* Coefficients zone climatique pour CEE */
+  var ZONE_COEFF = { H1a:1.30, H1b:1.25, H2:1.00, H3:0.80 };
+  var SURF_REF = { '<500':300, '500-1000':750, '1000-5000':2500, '>5000':8000 };
+  var CEE_PRIX = { low:0.0042, mid:0.0052, high:0.0064 };
+
+  function getZoneCoeff(){ return ZONE_COEFF[st.zone] || 1.10; /* défaut IDF si non renseigné */ }
+  function getSurfRef(){ return SURF_REF[st.surf] || 1000; }
+
+  function estimCEE(kwhBase, surfFactor, extraMult){
+    var zc = getZoneCoeff();
+    var surf = getSurfRef();
+    var kwh = kwhBase * (surf * surfFactor) * (extraMult||1) * zc;
+    return {
+      low: Math.round(kwh * CEE_PRIX.low),
+      mid: Math.round(kwh * CEE_PRIX.mid),
+      high: Math.round(kwh * CEE_PRIX.high),
+      kwh: Math.round(kwh)
+    };
+  }
+
+  function confLabel(c){ return c==='high'?'Élevé':c==='medium'?'Moyen':'Faible'; }
+  function confClass(c){ return 'conf-'+c; }
+
+  function uniq(arr){
+    var m={};
+    return arr.filter(function(x){ if(!x||m[x]) return false; m[x]=true; return true; });
+  }
+
+  /* Catalogue fiches CEE */
+  var CEE_CATALOG = [
+    {
+      id:'gtb', label:'GTB / BACS', code:'BAT-TH-116',
+      eligible:function(){ return st.power==='>290'||st.power==='70-290'; },
+      conf:function(){ if(st.power==='nspp'||!st.power) return 'low'; return st.gtb==='aucun'?'high':'medium'; },
+      calc:function(){ return estimCEE(130, 1, st.power==='>290'?1.2:1.0); },
+      why:function(){ return st.power==='>290'?'Systèmes CVC élevés — GTB/BACS prioritaire.':'Puissance intermédiaire — montée en conformité GTB/BACS à anticiper.'; },
+      missing:function(){ var o=[]; if(!st.power||st.power==='nspp') o.push('Puissance utile totale CVC/ECS'); if(!st.surf) o.push('Surface pilotée'); return o; }
+    },
+    {
+      id:'led', label:'LED / relamping', code:'BAT-EQ-127',
+      eligible:function(){ return true; },
+      conf:function(){ return st.sys.indexOf('eclairage')>=0?'medium':'low'; },
+      calc:function(){ return estimCEE(45, 1, st.act==='commerce'||st.act==='enseignement'?1.15:1.0); },
+      why:function(){ return 'L\'éclairage performant est un gisement fréquent en tertiaire.'; },
+      missing:function(){ var o=[]; if(st.sys.indexOf('eclairage')<0) o.push('Confirmation de la part éclairage'); return o; }
+    },
+    {
+      id:'isol', label:'Isolation toiture', code:'BAT-EN-101',
+      eligible:function(){ return st.trav==='oui-lourd'||st.trav==='oui-leger'; },
+      conf:function(){ return st.trav==='oui-lourd'?'high':st.trav==='oui-leger'?'medium':'low'; },
+      calc:function(){ return estimCEE(95, 0.65, st.year==='avant1997'?1.12:1.0); },
+      why:function(){ return st.trav==='oui-lourd'?'Rénovation lourde — isolation toiture prioritaire.':'Isolation toiture à confirmer selon l\'ampleur des travaux.'; },
+      missing:function(){ var o=[]; if(!st.trav) o.push('Nature exacte des travaux'); o.push('Surface toiture traitable'); return o; }
+    },
+    {
+      id:'pac', label:'Pompe à chaleur', code:'BAT-TH-113',
+      eligible:function(){ return st.chauff==='gaz'||st.chauff==='fioul'||st.trav==='oui-lourd'||st.goal==='economies'||st.goal==='tout'; },
+      conf:function(){ if(st.chauff==='fioul') return 'high'; if(st.chauff==='gaz') return 'high'; if(st.chauff==='elec'||st.chauff==='mixte') return 'medium'; return 'low'; },
+      calc:function(){ return estimCEE(220, 0.85, st.chauff==='fioul'?1.18:st.chauff==='gaz'?1.08:1.0); },
+      why:function(){ if(st.chauff==='fioul') return 'Substitution fioul — levier fort de décarbonation et CEE élevé.'; if(st.chauff==='gaz') return 'PAC pertinente en substitution ou hybridation gaz.'; return 'PAC à confirmer selon scénario technique retenu.'; },
+      missing:function(){ var o=[]; if(!st.chauff) o.push('Énergie de chauffage existante'); o.push('Puissance de chauffage installée'); return o; }
+    },
+    {
+      id:'cvc_reg', label:'Régulation / programmation CVC', code:'BAT-TH-127',
+      eligible:function(){ return st.gtb==='aucun'||st.gtb==='partiel'; },
+      conf:function(){ return st.gtb==='aucun'?'high':'medium'; },
+      calc:function(){ return estimCEE(55, 1, 1.0); },
+      why:function(){ return 'Amélioration de la régulation CVC — action rapide avec bon retour sur investissement.'; },
+      missing:function(){ return ['Puissance des équipements à réguler','Nombre de zones']; }
+    }
+  ];
+
+  /* Catalogue autres aides — dont aides Île-de-France */
+  var AID_CATALOG = [
+    {
+      id:'pv', label:'Photovoltaïque / tiers-investissement',
+      eligible:function(){ return st.goal==='photovoltaique'||st.goal==='tout'||st.park==='>1500'; },
+      conf:function(){ return st.park==='>1500'?'high':st.goal==='photovoltaique'?'medium':'low'; },
+      why:function(){ return st.park==='>1500'?'Parking important — ombrières PV à étudier.':'Photovoltaïque cohérent avec l\'objectif déclaré.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*8),high:Math.round(s*22),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Surface toiture / ombrières','Puissance PV cible']; }
+    },
+    {
+      id:'fonds_vert', label:'Fonds Vert — bâtiments publics',
+      eligible:function(){ return st.act==='collectivite' && (st.trav==='oui-lourd'||st.goal==='economies'||st.goal==='tout'); },
+      conf:function(){ return st.act==='collectivite'&&st.trav==='oui-lourd'?'high':st.act==='collectivite'?'medium':'low'; },
+      why:function(){ return 'Collectivité avec projet de rénovation — Fonds Vert à étudier.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*12),high:Math.round(s*55),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Gain énergétique projeté','Montant prévisionnel travaux','Montage MOA']; }
+    },
+    {
+      id:'idf_renovtertiaire', label:'Aide Île-de-France — Réno\'Tertiaire',
+      eligible:function(){ return (st.zone==='H1a'||!st.zone) && (st.trav==='oui-lourd'||st.goal==='economies'||st.goal==='tout'); },
+      conf:function(){ return st.zone==='H1a'&&st.trav==='oui-lourd'?'high':'medium'; },
+      why:function(){ return 'Projet en Île-de-France — aide régionale Réno\'Tertiaire potentiellement mobilisable pour les travaux d\'efficacité énergétique.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*5),high:Math.round(s*18),unit:'€ indicatifs, soumis à éligibilité régionale'}; },
+      missing:function(){ return ['Périmètre technique travaux','Certificat de performance visée','Dossier Région IDF']; }
+    },
+    {
+      id:'idf_climaprotect', label:'Aide Île-de-France — Clima\'Protect',
+      eligible:function(){ return (st.zone==='H1a'||!st.zone) && (st.chauff==='fioul'||st.chauff==='gaz') && (st.trav==='oui-lourd'||st.goal==='economies'||st.goal==='tout'); },
+      conf:function(){ return st.chauff==='fioul'?'high':'medium'; },
+      why:function(){ return 'Remplacement d\'un système de chauffage fossile en IDF — aide Clima\'Protect potentiellement mobilisable.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*4),high:Math.round(s*14),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Puissance du système remplacé','Scénario technique retenu']; }
+    },
+    {
+      id:'ademe_idf', label:'Aides ADEME — Île-de-France / DIRECCTE',
+      eligible:function(){ return st.conso==='>2.75'||(st.surf==='>5000'&&(st.goal==='economies'||st.goal==='tout')); },
+      conf:function(){ return st.conso==='>2.75'?'medium':'low'; },
+      why:function(){ return 'Profil énergivore — dispositifs ADEME (études, audits, AMO) potentiellement mobilisables.'; },
+      range:function(){ return{low:5000,high:40000,unit:'€ indicatifs à confirmer selon le dispositif'}; },
+      missing:function(){ return ['Type de projet (étude/AMO/travaux)','Montant prévisionnel','Dossier ADEME']; }
+    },
+    {
+      id:'chaleur_renouv', label:'Aides chaleur renouvelable',
+      eligible:function(){ return st.chauff==='gaz'||st.chauff==='fioul'||(st.trav==='oui-lourd'&&(st.goal==='economies'||st.goal==='tout')); },
+      conf:function(){ return st.chauff==='fioul'||st.chauff==='gaz'?'medium':'low'; },
+      why:function(){ return 'Substitution de chaleur fossile — aides chaleur renouvelable à étudier selon le scénario.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*10),high:Math.round(s*48),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Scénario technique retenu','Besoins thermiques annuels']; }
+    },
+    {
+      id:'copro_aide', label:'Aides copropriété — rénovation collective',
+      eligible:function(){ return st.statut==='copro'; },
+      conf:function(){ return 'medium'; },
+      why:function(){ return 'Statut copropriété — aides MaPrimeRénov\' Copropriété et dispositifs CEE copropriété à étudier.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*15),high:Math.round(s*60),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Nombre de lots','Nature copropriété','Programme collectif']; }
+    },
+    {
+      id:'amo', label:'Études / AMO / ingénierie',
+      eligible:function(){ return st.diag==='oui'||st.goal==='tout'||st.trav==='oui-lourd'; },
+      conf:function(){ return st.diag==='oui'||st.trav==='oui-lourd'?'medium':'low'; },
+      why:function(){ return 'Le profil du projet justifie une AMO ou une étude de faisabilité.'; },
+      range:function(){ var s=getSurfRef(); return{low:Math.round(s*2),high:Math.round(s*9),unit:'€ indicatifs à confirmer'}; },
+      missing:function(){ return ['Niveau de maturité du projet','Budget prévisionnel']; }
+    }
+  ];
+
+  /* Construit le plan de financement — appelé UNE SEULE FOIS et mis en cache */
+  var _fundingCache = null;
+
+  function buildFundingPlan(){
+    if(_fundingCache) return _fundingCache;
+
+    var cee = [], other = [], missing = [];
+
+    CEE_CATALOG.forEach(function(op){
+      if(!op.eligible()) return;
+      var r = op.calc(), c = op.conf();
+      cee.push({ id:op.id, label:op.label, code:op.code, conf:c, confLabel:confLabel(c), why:op.why(), low:r.low, mid:r.mid, high:r.high, kwh:r.kwh, missing:uniq(op.missing()) });
+      missing = missing.concat(op.missing());
+    });
+
+    AID_CATALOG.forEach(function(op){
+      if(!op.eligible()) return;
+      var r = op.range(), c = op.conf();
+      other.push({ id:op.id, label:op.label, conf:c, confLabel:confLabel(c), why:op.why(), low:r.low, high:r.high, unit:r.unit||'€', missing:uniq(op.missing()) });
+      missing = missing.concat(op.missing());
+    });
+
+    var totLow = cee.reduce(function(a,x){return a+x.low;},0);
+    var totHigh = cee.reduce(function(a,x){return a+x.high;},0);
+
+    var scores = cee.concat(other).map(function(x){ return x.conf==='high'?1:x.conf==='medium'?0.66:0.33; });
+    var avgScore = scores.length ? scores.reduce(function(a,x){return a+x;},0)/scores.length : 0;
+    var overallConf = avgScore>=0.82?'high':avgScore>=0.55?'medium':'low';
+
+    var checks = [];
+    if(!st.surf) checks.push('Confirmer la surface réellement traitée par poste.');
+    if(!st.power||st.power==='nspp') checks.push('Mesurer la puissance utile totale CVC/ECS.');
+    if(!st.conso||st.conso==='nspp') checks.push('Consolider les consommations annuelles réelles.');
+    if(st.trav==='oui-lourd') checks.push('Formaliser un scénario travaux poste par poste.');
+    if(st.statut==='copro') checks.push('Qualifier le statut copropriété et le périmètre de décision.');
+    if(st.act==='collectivite') checks.push('Vérifier le montage de maîtrise d\'ouvrage publique.');
+    if(st.goal==='photovoltaique'||st.park==='>1500') checks.push('Évaluer le potentiel toiture/ombrières et la puissance PV cible.');
+    if(cee.length) checks.push('Vérifier l\'éligibilité technique exacte des fiches CEE retenues.');
+    if(other.length) checks.push('Vérifier les règles de cumul entre CEE et aides complémentaires.');
+    if(st.zone==='H1a'||!st.zone) checks.push('Confirmer l\'éligibilité aux aides régionales Île-de-France (Réno\'Tertiaire, Clima\'Protect).');
+
+    _fundingCache = {
+      cee:cee, other:other,
+      totLow:totLow, totHigh:totHigh,
+      overallConf:overallConf, overallConfLabel:confLabel(overallConf),
+      missingData:uniq(missing).slice(0,8),
+      checks:uniq(checks).slice(0,6)
+    };
+    return _fundingCache;
+  }
+
+  /* ===== CALENDAR ===== */
+  function buildCalendar(){
+    var items = [];
+    if(evalAmiante().s==='ok') items.push({dot:'urgent',date:'Avant travaux',label:'Repérage amiante avant travaux (RAAT) — obligatoire'});
+    if(evalPFAS().s==='ok') items.push({dot:'urgent',date:'Avant travaux',label:'Vérifications PFAS avant toute intervention sur le bâtiment'});
+    if(evalDDADUE().s==='ok') items.push({dot:'urgent',date:'11 oct. 2026',label:'Audit énergétique DDADUE — cadrer rapidement'});
+    if(evalDT().s==='ok') items.push({dot:'soon',date:'30 sept. 2026',label:'Déclaration OPERAT — données de consommation annuelles'});
+    if(evalBACS().s==='ok') items.push({dot:'soon',date:'En cours 2025',label:'GTB / BACS — obligation en vigueur pour systèmes >290 kW'});
+    if(evalRE2020().s==='ok') items.push({dot:'soon',date:'Mai 2026',label:'RE2020 tertiaire — applicable aux nouveaux permis de construire'});
+    if(evalBailVert().s==='ok') items.push({dot:'soon',date:'Prochain bail',label:'Bail Vert — annexe environnementale à mettre à jour'});
+    if(evalSobriete().s==='ok') items.push({dot:'soon',date:'Annuel',label:'Plan Sobriété — publication obligatoire dans le rapport annuel'});
+    if(evalENR().s==='ok') items.push({dot:'medium',date:'Juil. 2027',label:'ENR Toiture — 40% de surface à couvrir en ENR lors de rénovation'});
+    if(evalAPER().s==='ok') items.push({dot:'medium',date:'2026-2028',label:'Loi APER — ombrières photovoltaïques sur parking >1500 m²'});
+    if(evalEPBD().s==='ok') items.push({dot:'medium',date:'2027-2030',label:'EPBD — rénovation obligatoire pour bâtiments F/G'});
+    if(evalBACS().s==='warn') items.push({dot:'long',date:'1er jan. 2030',label:'BACS/GTB — échéance pour systèmes 70-290 kW'});
+    return items.slice(0,8);
+  }
+
+  /* ===== PRIORITIES ===== */
+  function buildPrios(){
+    var out = [];
+    if(evalAmiante().s==='ok') out.push('Lancer les vérifications avant travaux (RAAT) avant toute intervention sur ce bâtiment.');
+    if(evalPFAS().s==='ok') out.push('Inclure la vérification PFAS dans le diagnostic avant travaux sur ce bâtiment ancien.');
+    if(evalDDADUE().s==='ok') out.push('Fiabiliser les consommations et cadrer rapidement le besoin d\'audit DDADUE avant oct. 2026.');
+    if(evalBACS().s==='ok') out.push('Structurer le projet GTB / BACS en priorité — obligation en vigueur depuis janvier 2025.');
+    if(evalBACS().s==='warn') out.push('Anticiper le sujet BACS avant qu\'il ne devienne bloquant (échéance 2030).');
+    if(evalDT().s==='ok'||evalDT().s==='warn') out.push('Sécuriser le périmètre Décret Tertiaire et consolider les données de consommation OPERAT.');
+    if(evalAPER().s==='ok'||evalIRVE().s==='ok') out.push('Traiter parking, IRVE et ombrières dans une seule étude ROI.');
+    if(evalEPBD().s==='ok') out.push('Construire une trajectoire de rénovation cohérente avec la performance DPE du bâtiment.');
+    if(evalBailVert().s==='ok') out.push('Mettre à jour le cadre bail / exploitation / partage des données énergétiques.');
+    if(st.goal==='economies'||st.goal==='tout') out.push('Identifier les actions rapides à fort impact sur l\'exploitation (régulation, consignes, horaires).');
+    if(out.length<3) out.push('Construire une feuille de route unique : conformité, travaux, financement CEE + aides IDF.');
+    return out.slice(0,3);
+  }
+
+  /* ===== SUMMARY EMAIL ===== */
+  function buildSummary(forPDF){
+    var fp = buildFundingPlan();
+    var regs = ALL_REGS.map(function(r){ return r.name+' : '+r.fn().l; });
+    var p = buildPrios();
+    var fundLines = ['','--- Financement indicatif ---',
+      'CEE estimatif : ~'+fp.totLow.toLocaleString('fr-FR')+' à '+fp.totHigh.toLocaleString('fr-FR')+' € | Confiance : '+fp.overallConfLabel,
+      'Zone climatique : '+(st.zone||'non renseignée — défaut IDF H1a appliqué')
+    ];
+    fp.cee.forEach(function(c){ fundLines.push('CEE '+c.label+' ('+c.code+') : ~'+c.low.toLocaleString('fr-FR')+' à '+c.high.toLocaleString('fr-FR')+' € — confiance '+c.confLabel); });
+    fp.other.forEach(function(a){ fundLines.push('Aide : '+a.label+' : ~'+a.low.toLocaleString('fr-FR')+' à '+a.high.toLocaleString('fr-FR')+' € — confiance '+a.confLabel); });
+    if(fp.missingData.length){ fundLines.push('','Données à confirmer :'); fp.missingData.forEach(function(x){ fundLines.push('- '+x); }); }
+
+    return [
+      forPDF?'Bonjour,\n\nJe souhaite recevoir le rapport complet de mon diagnostic EcoEvalue 360°.\n':'Bonjour,\n\nJe souhaite recevoir un diagnostic complet suite à mon évaluation EcoEvalue 360°.\n',
+      '--- Mon bâtiment ---',
+      'Activité : '+(st.act||'—'), 'Surface : '+(st.surf||'—'), 'Année : '+(st.year||'—'),
+      'Zone climatique : '+(st.zone||'—'), 'Statut : '+(st.statut||'—'), 'Neuf : '+(st.neuf||'—'),
+      'Puissance CVC : '+(st.power||'—'), 'Parking : '+(st.park||'—'),
+      'Consommation : '+(st.conso||'—'), 'Effectif : '+(st.staff||'—'), 'Travaux : '+(st.trav||'—'),
+      'Chauffage : '+(st.chauff||'—'), 'DPE : '+(st.dpe||'—'), 'ISO 50001 : '+(st.iso||'—'),
+      '','--- Résultats (18 thématiques) ---'
+    ].concat(regs).concat([
+      '','--- 3 priorités ---','1. '+(p[0]||'—'),'2. '+(p[1]||'—'),'3. '+(p[2]||'—')
+    ]).concat(fundLines).join('\n');
+  }
+
+  /* ===== RENDER RESULTS ===== */
+  function renderResults(){
+    _fundingCache = null; /* Reset cache pour chaque rendu */
+
+    var score = calcScore();
+    el('scoreVal').innerHTML = score+'<small>/100</small>';
+    el('scoreVal').style.color = score>=65?'#42df74':score>=40?'#f0c040':'#ff7060';
+    var fill = el('scoreFill');
+    fill.style.width = score+'%';
+    fill.style.background = score>=65?'linear-gradient(90deg,#42df74,#18b45b)':score>=40?'linear-gradient(90deg,#f0c040,#c8960e)':'linear-gradient(90deg,#ff7060,#e03c2c)';
+    el('scoreLbl').textContent = score>=65?'Exposition réglementaire forte':score>=40?'Plusieurs obligations à traiter':'Exposition modérée';
+
+    /* Score gauge (5 segments) */
+    var gauge = el('scoreGauge'); gauge.innerHTML = '';
+    var seg5 = Math.round(score/20);
+    for(var i=0;i<5;i++){
+      var d=document.createElement('div'); d.className='score-gauge-seg';
+      if(i<seg5){ d.classList.add(seg5<=1?'lit-low':seg5<=3?'lit-mid':'lit-high'); }
+      gauge.appendChild(d);
+    }
+
+    /* Categories */
+    var grid = el('catsGrid'); grid.innerHTML = '';
+    CATS.forEach(function(cat){
+      var regs = ALL_REGS.filter(function(r){ return r.cat===cat.id; });
+      var okN = regs.filter(function(r){ return r.fn().s==='ok'; }).length;
+      var warnN = regs.filter(function(r){ return r.fn().s==='warn'; }).length;
+      var badge = okN>0?okN+' priorité(s)':warnN>0?warnN+' à vérifier':'RAS';
+      var bbg = okN>0?'rgba(24,180,91,.22)':warnN>0?'rgba(232,128,10,.22)':'rgba(80,80,80,.22)';
+      var btx = okN>0?'#7ff5aa':warnN>0?'#ffd280':'rgba(255,255,255,.45)';
+      var itemsHTML = regs.map(function(r){
+        var e=r.fn();
+        var sanction=e.sanction?'<div class="sanction-badge">⚠ '+e.sanction+'</div>':'';
+        return '<div class="reg-item"><div><div class="reg-name">'+r.name+'</div><div class="reg-desc">'+e.t+'</div>'+sanction+'</div><span class="reg-pill '+e.s+'">'+e.l+'</span></div>';
+      }).join('');
+      var div=document.createElement('div'); div.className='cat-block';
+      div.innerHTML='<div class="cat-header" style="background:'+cat.color+';border-bottom:1px solid '+cat.border+'"><span class="cat-title" style="color:'+cat.text+'">'+cat.label+'</span><div style="display:flex;align-items:center;gap:8px"><span class="cat-badge" style="background:'+bbg+';color:'+btx+'">'+badge+'</span><span class="cat-toggle" style="color:'+cat.text+'">▼</span></div></div><div class="cat-items">'+itemsHTML+'</div>';
+      div.querySelector('.cat-header').addEventListener('click',function(){ div.classList.toggle('open'); });
+      if(okN>0||warnN>0) div.classList.add('open');
+      grid.appendChild(div);
+    });
+
+    /* Priorités */
+    var pl=el('prioList'); pl.innerHTML='';
+    buildPrios().forEach(function(t,i){
+      var d=document.createElement('div'); d.className='prio-item';
+      d.innerHTML='<span class="prio-n">'+(i+1)+'</span><span class="prio-t">'+t+'</span>';
+      pl.appendChild(d);
+    });
+
+    /* Calendrier */
+    var cal=buildCalendar();
+    if(cal.length){ el('calBox').style.display='block'; var cl=el('calItems'); cl.innerHTML=''; cal.forEach(function(item){ var d=document.createElement('div'); d.className='cal-item'; d.innerHTML='<div class="cal-dot '+item.dot+'"></div><span class="cal-date">'+item.date+'</span><span class="cal-label">'+item.label+'</span>'; cl.appendChild(d); }); }
+
+    /* Financement */
+    var fp = buildFundingPlan();
+
+    if(fp.cee.length){
+      el('ceeBox').style.display='block';
+      var rows=el('ceeRows'); rows.innerHTML='';
+      fp.cee.forEach(function(c){
+        var d=document.createElement('div'); d.className='cee-row';
+        var zoneNote=st.zone?(' — zone '+st.zone+' ×'+getZoneCoeff().toFixed(2)):'';
+        d.innerHTML='<span class="cee-label">'+c.label+' ('+c.code+')'+zoneNote+'</span><span class="cee-val">~'+c.low.toLocaleString('fr-FR')+' à '+c.high.toLocaleString('fr-FR')+' €</span>';
+        rows.appendChild(d);
+      });
+      el('ceeTotal').textContent='~'+fp.totLow.toLocaleString('fr-FR')+' à '+fp.totHigh.toLocaleString('fr-FR')+' €';
+    }
+
+    el('fundingBox').style.display='block';
+    el('fundingCeeTotal').textContent='~'+fp.totLow.toLocaleString('fr-FR')+' à '+fp.totHigh.toLocaleString('fr-FR')+' €';
+    el('fundingConfidence').textContent='Niveau de confiance global : '+fp.overallConfLabel+(st.zone?' (zone '+st.zone+')':' (défaut IDF)');
+    el('fundingAidCount').textContent=fp.other.length+' aide(s) potentielle(s)';
+
+    var ceeList=el('fundingCeeList'); ceeList.innerHTML='';
+    if(!fp.cee.length){ ceeList.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.55)">Aucune piste CEE forte à ce stade.</div>'; }
+    else { fp.cee.forEach(function(c){
+      var d=document.createElement('div'); d.className='fund-card';
+      d.innerHTML='<div class="fund-card-top"><div><div class="fund-card-title">'+c.label+' <span style="color:#f0c040">('+c.code+')</span></div><div class="fund-card-desc">'+c.why+'</div><div class="fund-card-meta">Confiance : <span class="'+confClass(c.conf)+'">'+c.confLabel+'</span> · '+c.kwh.toLocaleString('fr-FR')+' kWh cumac · zone '+(st.zone||'IDF défaut')+'</div></div><div class="fund-card-amt"><div class="fund-card-amt-main" style="color:#f0c040">~'+c.low.toLocaleString('fr-FR')+' à '+c.high.toLocaleString('fr-FR')+' €</div></div></div>';
+      ceeList.appendChild(d);
+    }); }
+
+    var aidList=el('fundingAidList'); aidList.innerHTML='';
+    if(!fp.other.length){ aidList.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.55)">Aucune aide complémentaire prioritaire à ce stade.</div>'; }
+    else { fp.other.forEach(function(a){
+      var d=document.createElement('div'); d.className='fund-card';
+      d.innerHTML='<div class="fund-card-top"><div><div class="fund-card-title">'+a.label+'</div><div class="fund-card-desc">'+a.why+'</div><div class="fund-card-meta">Confiance : <span class="'+confClass(a.conf)+'">'+a.confLabel+'</span></div></div><div class="fund-card-amt"><div class="fund-card-amt-main" style="color:#7dd4f8">~'+a.low.toLocaleString('fr-FR')+' à '+a.high.toLocaleString('fr-FR')+' €</div><div class="fund-card-amt-sub">'+a.unit+'</div></div></div>';
+      aidList.appendChild(d);
+    }); }
+
+    function renderList(domId, items, emptyMsg){
+      var host=el(domId); host.innerHTML='';
+      if(!items.length){ host.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.55)">'+emptyMsg+'</div>'; return; }
+      items.forEach(function(item){ var d=document.createElement('div'); d.style.cssText='font-size:12px;color:rgba(255,255,255,.78);line-height:1.5;margin-bottom:6px'; d.textContent='• '+item; host.appendChild(d); });
+    }
+    renderList('fundingMissingList', fp.missingData, 'Aucune donnée critique manquante détectée.');
+    renderList('fundingChecksList', fp.checks, 'Aucune vérification complémentaire suggérée.');
+
+    if(st.diag==='oui') el('cn-m').value = buildSummary(false);
+  }
+
+  /* ===== RESTART / CONTACT ===== */
+  el('res-restart').addEventListener('click', function(){
+    st={step:0,act:null,surf:null,year:null,zone:null,statut:null,neuf:null,sys:[],power:null,park:null,conso:null,staff:null,trav:null,chauff:null,dpe:null,iso:null,gtb:null,goal:null,diag:null};
+    _fundingCache=null;
+    qsa('.chip.on').forEach(function(c){ c.classList.remove('on'); });
+    el('ceeBox').style.display='none'; el('calBox').style.display='none'; el('fundingBox').style.display='none';
+    el('cn-m').value='';
+    goToStep(0);
+  });
+
+  function openContact(forPDF){
+    el('cn-s').value=(forPDF?'Demande rapport EcoEvalue 360°':'Demande diagnostic EcoEvalue 360°')+' — EcoVertaConsul\'t';
+    el('cn-m').value=buildSummary(forPDF);
+    goToStep(5);
+  }
+  el('res-contact').addEventListener('click', function(){ openContact(false); });
+  el('res-contact-top').addEventListener('click', function(){ openContact(true); });
+  el('res-pdf').addEventListener('click', function(){ openContact(true); });
+  el('cn-back').addEventListener('click', function(){ goToStep(4); });
+  el('cn-send').addEventListener('click', function(){
+    var n=el('cn-n').value.trim(),e=el('cn-e').value.trim(),p=el('cn-p').value.trim(),s=el('cn-s').value.trim(),m=el('cn-m').value.trim();
+    window.location.href='mailto:'+encodeURIComponent(EMAIL)+'?subject='+encodeURIComponent(s||'Diagnostic EcoEvalue 360°')+'&body='+encodeURIComponent('Nom : '+(n||'—')+'\nEmail : '+(e||'—')+'\nTél : '+(p||'—')+'\n\n'+(m||'—'));
+  });
+
+  el('alert-btn').addEventListener('click', function(){
+    var email=el('alert-email').value.trim(), msg=el('alert-msg');
+    if(!email||email.indexOf('@')===-1){ msg.style.display='block'; msg.textContent='Veuillez saisir une adresse email valide.'; return; }
+    window.location.href='mailto:'+encodeURIComponent(EMAIL)+'?subject='+encodeURIComponent('Rappel EcoEvalue 360° — EcoVertaConsul\'t')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite recevoir un rappel réglementaire.\n\nEmail : '+email+'\n\n'+buildSummary(false));
+    msg.style.display='block'; msg.textContent='Votre messagerie va s\'ouvrir pour finaliser l\'envoi.';
+  });
+
+  /* FAQ — scoped au conteneur #ev360-faq pour éviter les conflits Webador */
+  qsa('#ev360-faq .faq-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item=btn.parentNode, isOpen=item.classList.contains('open');
+      qsa('#ev360-faq .faq-item').forEach(function(i){ i.classList.remove('open'); var ic=i.querySelector('.f
